@@ -13,6 +13,10 @@ declare const URL: {
   createObjectURL(blob: unknown): string;
   revokeObjectURL(url: string): void;
 };
+declare const document: {
+  createElement(tag: string): { href: string; download: string; click(): void; remove(): void };
+  body: { appendChild(node: unknown): void };
+};
 declare const window: {
   open(url: string, target?: string): void;
 };
@@ -66,7 +70,16 @@ export default function EbookDetailScreen() {
           }
           const blob = await res.blob();
           const blobUrl = URL.createObjectURL(blob);
-          window.open(blobUrl, "_blank");
+          if (action === "download") {
+            const a = document.createElement("a");
+            a.href = blobUrl;
+            a.download = ebook?.fileName || `ebook-${id}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          } else {
+            window.open(blobUrl, "_blank");
+          }
           return;
         }
 

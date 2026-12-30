@@ -6,11 +6,12 @@ import { Text } from "@/components/ui/Text";
 import { deleteMobileAccount } from "@/lib/api.gen";
 import { SAMPLE_EMAIL, useSampleData } from "@/lib/sample-data";
 import { signOut, useSession } from "@/lib/supabase-auth";
-import { useThemeColors } from "@/lib/theme";
+import { setAppColorScheme, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
 export default function ProfileScreen() {
   const { session, loading } = useSession();
   const sample = useSampleData();
+  const scheme = useAppColorScheme();
   const colors = useThemeColors();
   const [confirmText, setConfirmText] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -53,6 +54,28 @@ export default function ProfileScreen() {
         >
           <Text className="font-semibold text-secondary-foreground">Encerrar sessão</Text>
         </Pressable>
+      </View>
+
+      <View className="rounded-2xl border border-border bg-card p-5 gap-3">
+        <Text className="text-xs font-bold uppercase tracking-wider text-primary">Aparência</Text>
+        <View className="flex-row gap-2.5">
+          <Pressable
+            onPress={() => void setAppColorScheme("dark")}
+            className={`flex-1 items-center rounded-xl border py-3 ${scheme === "dark" ? "border-primary bg-primary" : "border-border bg-secondary"}`}
+          >
+            <Text className={`font-bold ${scheme === "dark" ? "text-primary-foreground" : "text-secondary-foreground"}`}>
+              Obsidian (Escuro)
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => void setAppColorScheme("light")}
+            className={`flex-1 items-center rounded-xl border py-3 ${scheme === "light" ? "border-primary bg-primary" : "border-border bg-secondary"}`}
+          >
+            <Text className={`font-bold ${scheme === "light" ? "text-primary-foreground" : "text-secondary-foreground"}`}>
+              Ivory (Claro)
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       <View className="rounded-2xl border border-destructive/40 bg-card p-5 gap-3">

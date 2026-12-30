@@ -19,7 +19,7 @@ import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { SampleDataLink } from "../lib/sample-data";
-import { navigationThemes, useAppColorScheme } from "../lib/theme";
+import { navigationThemes, loadSavedColorScheme, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -61,6 +61,7 @@ export default function RootLayout() {
   const entranceReady = useEntranceReady();
 
   useLayoutEffect(() => {
+    void loadSavedColorScheme();
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
     if (Platform.OS !== "web") return;
     colorScheme.set(userInterfaceStyle === "automatic" ? "system" : userInterfaceStyle);

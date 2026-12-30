@@ -1,6 +1,29 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DarkTheme, DefaultTheme, type Theme } from "expo-router";
 import { colorScheme, useColorScheme } from "nativewind";
 import { type ColorValue, DynamicColorIOS, Platform, StyleSheet } from "react-native";
+
+const THEME_KEY = "ea-mobile-theme";
+
+export async function loadSavedColorScheme(): Promise<void> {
+  try {
+    const saved = await AsyncStorage.getItem(THEME_KEY);
+    if (saved === "light" || saved === "dark") {
+      colorScheme.set(saved);
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+}
+
+export async function setAppColorScheme(next: ColorScheme): Promise<void> {
+  colorScheme.set(next);
+  try {
+    await AsyncStorage.setItem(THEME_KEY, next);
+  } catch {
+    // Ignore storage write errors
+  }
+}
 
 export { innerRadius, radius } from "./radius";
 
