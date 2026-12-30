@@ -101,16 +101,16 @@ export default function CatalogScreen() {
         items.map((item) => (
           <View key={item.id} className="overflow-hidden rounded-2xl border border-border bg-card">
             {item.coverUrl ? (
-              <Image source={{ uri: item.coverUrl }} style={{ width: "100%", height: 150 }} contentFit="cover" />
+              <Image source={{ uri: item.coverUrl }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
             ) : null}
-            <View className="p-4 gap-1.5">
-              <Text className="text-xs font-bold uppercase text-primary">
+            <View className="items-center p-4 gap-1.5">
+              <Text className="text-center text-xs font-bold uppercase text-primary">
                 {TYPE_LABEL[item.type] ?? item.type}
                 {item.categoryName ? ` · ${item.categoryName}` : ""}
               </Text>
-              <Text className="text-base font-bold text-card-foreground">{item.title}</Text>
+              <Text className="text-center text-base font-bold text-card-foreground">{item.title}</Text>
               {item.shortDescription ? (
-                <Text className="text-sm text-muted-foreground" numberOfLines={3}>
+                <Text className="text-center text-sm text-muted-foreground" numberOfLines={3}>
                   {item.shortDescription}
                 </Text>
               ) : null}

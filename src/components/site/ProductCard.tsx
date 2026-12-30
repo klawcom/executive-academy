@@ -59,10 +59,10 @@ export function ProductCard({ product }: { product: ProductSummary }) {
     <Link
       to="/produto/$slug"
       params={{ slug: product.slug }}
-      className="surface group flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+      className="surface group flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/60 hover:shadow-[0_14px_34px_-14px_rgba(226,180,62,0.35)]"
     >
       <ProductCover product={product} />
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col items-center gap-2 p-4 text-center">
         <p className="eyebrow">
           {PRODUCT_TYPE_LABEL[product.type] ?? product.type}
           {product.category ? ` · ${product.category.name}` : ""}
@@ -71,7 +71,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         {product.short_description ? (
           <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{product.short_description}</p>
         ) : null}
-        <div className="mt-auto pt-2">
+        <div className="mt-auto flex flex-col items-center pt-2">
           <PriceTag price={product.price} promoPrice={product.promo_price} currency={product.currency} />
         </div>
       </div>

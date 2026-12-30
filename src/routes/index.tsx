@@ -30,7 +30,7 @@ function Section({ title, link, children }: { title: string; link?: ReactNode; c
   return (
     <section className="py-10">
       <Container>
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div className="mb-7 flex flex-col items-center gap-2 text-center">
           <h2 className="text-2xl font-extrabold sm:text-3xl">{title}</h2>
           {link}
         </div>
@@ -46,7 +46,7 @@ function Shelf({ title, products, to, cta }: { title: string; products: ProductS
     <Section
       title={title}
       link={
-        <Link to={to} className="text-sm font-bold underline-offset-4 hover:underline">
+        <Link to={to} className="text-xs font-bold uppercase tracking-wider text-brand underline-offset-4 hover:underline">
           {cta}
         </Link>
       }
@@ -68,19 +68,42 @@ function Index() {
     <SiteLayout>
       <section className="pt-10 sm:pt-16">
         <Container>
-          <div className="surface relative grid items-center gap-8 overflow-hidden p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:p-14">
+          <div className="surface relative flex flex-col items-center overflow-hidden px-6 py-12 text-center sm:px-10 sm:py-16">
             {hero?.image_url ? (
-              <img src={hero.image_url} alt="" aria-hidden fetchPriority="high" className="absolute inset-0 size-full object-cover opacity-25" />
+              <img src={hero.image_url} alt="" aria-hidden fetchPriority="high" className="absolute inset-0 size-full object-cover opacity-20" />
             ) : null}
-            <div className="relative space-y-6">
+            {/* Subtle golden circuit lines matching the official seal aesthetic */}
+            <svg
+              aria-hidden
+              viewBox="0 0 1200 400"
+              fill="none"
+              className="pointer-events-none absolute inset-0 size-full opacity-25"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              <path d="M0 90 H140 L185 135 H260" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <circle cx="265" cy="135" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <path d="M0 240 H110 L150 280 H220" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <circle cx="225" cy="280" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <path d="M1200 90 H1060 L1015 135 H940" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <circle cx="935" cy="135" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <path d="M1200 240 H1090 L1050 280 H980" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <circle cx="975" cy="280" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
+            </svg>
+
+            <div className="relative flex max-w-2xl flex-col items-center space-y-5">
+              <Seal className="size-24 drop-shadow-[0_10px_28px_rgba(226,180,62,0.35)] sm:size-28" />
               <p className="eyebrow">{BRAND.tagline}</p>
-              <h1 className="text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-5xl">
-                {hero?.title || home["hero_title"] || BRAND.slogan}
+              <h1 className="text-3xl font-extrabold uppercase leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+                <span className="text-gold-gradient">{hero?.title || home["hero_title"] || BRAND.slogan}</span>
               </h1>
               {hero?.subtitle || home["hero_subtitle"] ? (
                 <p className="max-w-xl text-base text-muted-foreground">{hero?.subtitle || home["hero_subtitle"]}</p>
-              ) : null}
-              <div className="flex flex-wrap gap-3">
+              ) : (
+                <p className="max-w-xl text-base text-muted-foreground">
+                  Mais fácil, mais prático e com acesso vitalício na plataforma.
+                </p>
+              )}
+              <div className="flex flex-wrap justify-center gap-3 pt-1">
                 {hero?.cta_label && hero.cta_url ? (
                   <Button asChild size="lg">
                     <a href={hero.cta_url}>{hero.cta_label}</a>
@@ -94,9 +117,6 @@ function Index() {
                   <Link to="/ebooks">Ver e-books</Link>
                 </Button>
               </div>
-            </div>
-            <div className="relative hidden justify-center lg:flex">
-              <Seal className="size-72 drop-shadow-2xl" />
             </div>
           </div>
         </Container>

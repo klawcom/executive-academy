@@ -53,9 +53,9 @@ export default function MyContentsScreen() {
       contentContainerStyle={{ padding: 16, gap: 20 }}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={() => void load()} tintColor={colors.primary} />}
     >
-      <View className="gap-1">
-        <Text className="text-xs font-bold uppercase tracking-widest text-primary">Acesso vitalício</Text>
-        <Text variant="title" className="font-bold">
+      <View className="items-center gap-1 py-2">
+        <Text className="text-center text-xs font-bold uppercase tracking-widest text-primary">Acesso vitalício</Text>
+        <Text variant="title" className="text-center font-bold">
           Olá{data?.fullName ? `, ${data.fullName.split(" ")[0]}` : ""}
         </Text>
       </View>
@@ -85,13 +85,13 @@ export default function MyContentsScreen() {
               className="overflow-hidden rounded-2xl border border-border bg-card"
             >
               {course.coverUrl ? (
-                <Image source={{ uri: course.coverUrl }} style={{ width: "100%", height: 150 }} contentFit="cover" />
+                <Image source={{ uri: course.coverUrl }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
               ) : null}
-              <View className="p-4 gap-1.5">
-                <Text className="text-xs font-bold uppercase text-primary">Curso · Acesso vitalício</Text>
-                <Text className="text-base font-bold text-card-foreground">{course.title}</Text>
+              <View className="items-center p-4 gap-1.5">
+                <Text className="text-center text-xs font-bold uppercase text-primary">Curso · Acesso vitalício</Text>
+                <Text className="text-center text-base font-bold text-card-foreground">{course.title}</Text>
                 {course.shortDescription ? (
-                  <Text className="text-sm text-muted-foreground" numberOfLines={2}>
+                  <Text className="text-center text-sm text-muted-foreground" numberOfLines={2}>
                     {course.shortDescription}
                   </Text>
                 ) : null}
@@ -117,14 +117,14 @@ export default function MyContentsScreen() {
               className="overflow-hidden rounded-2xl border border-border bg-card"
             >
               {ebook.coverUrl ? (
-                <Image source={{ uri: ebook.coverUrl }} style={{ width: "100%", height: 150 }} contentFit="cover" />
+                <Image source={{ uri: ebook.coverUrl }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
               ) : null}
-              <View className="p-4 gap-1.5">
-                <Text className="text-xs font-bold uppercase text-primary">E-book · Acesso vitalício</Text>
-                <Text className="text-base font-bold text-card-foreground">{ebook.title}</Text>
-                {ebook.author ? <Text className="text-xs text-muted-foreground">Autor(a): {ebook.author}</Text> : null}
+              <View className="items-center p-4 gap-1.5">
+                <Text className="text-center text-xs font-bold uppercase text-primary">E-book · Acesso vitalício</Text>
+                <Text className="text-center text-base font-bold text-card-foreground">{ebook.title}</Text>
+                {ebook.author ? <Text className="text-center text-xs text-muted-foreground">Autor(a): {ebook.author}</Text> : null}
                 {ebook.shortDescription ? (
-                  <Text className="text-sm text-muted-foreground" numberOfLines={2}>
+                  <Text className="text-center text-sm text-muted-foreground" numberOfLines={2}>
                     {ebook.shortDescription}
                   </Text>
                 ) : null}
