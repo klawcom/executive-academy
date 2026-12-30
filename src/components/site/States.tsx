@@ -34,7 +34,7 @@ export function ErrorState({ title = "Não foi possível carregar", description,
 
 export function CardGridSkeleton({ count = 4 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true" aria-label="Carregando">
+    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6" aria-busy="true" aria-label="Carregando">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="surface-flat overflow-hidden">
           <Skeleton className="aspect-square w-full rounded-none" />

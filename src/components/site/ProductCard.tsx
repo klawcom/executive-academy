@@ -62,22 +62,20 @@ export function ProductCard({ product }: { product: ProductSummary }) {
       className="surface group flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/60 hover:shadow-[0_14px_34px_-14px_rgba(226,180,62,0.35)]"
     >
       <ProductCover product={product} />
-      <div className="flex flex-1 flex-col items-center gap-2.5 p-5 text-center">
+      <div className="flex flex-1 flex-col items-center gap-1.5 p-3 text-center sm:gap-2 sm:p-5">
         <p className="eyebrow">
           {PRODUCT_TYPE_LABEL[product.type] ?? product.type}
           {product.category ? ` · ${product.category.name}` : ""}
         </p>
-        <h3 className="line-clamp-2 min-h-[2.75rem] text-base font-bold leading-snug group-hover:underline">
+        <h3 className="line-clamp-2 text-sm font-bold leading-snug group-hover:underline sm:text-base">
           {product.title}
         </h3>
         {product.short_description ? (
-          <p className="line-clamp-2 min-h-[2.25rem] text-xs leading-relaxed text-muted-foreground">
+          <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
             {product.short_description}
           </p>
-        ) : (
-          <div className="min-h-[2.25rem]" />
-        )}
-        <div className="mt-auto flex flex-col items-center pt-2">
+        ) : null}
+        <div className="flex flex-col items-center pt-1.5">
           <PriceTag price={product.price} promoPrice={product.promo_price} currency={product.currency} />
         </div>
       </div>
@@ -87,7 +85,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
 
 export function ProductGrid({ products }: { products: ProductSummary[] }) {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
