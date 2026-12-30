@@ -115,12 +115,16 @@ function ProductPage() {
   const signInFirst = () => navigate({ to: "/entrar", search: { redirect: `/produto/${product.slug}` } });
 
   const buy = () => {
-    if (!user) return signInFirst();
-    if (inCart) return navigate({ to: "/carrinho" });
-    cart.add.mutate(product.id, {
-      onSuccess: () => toast.success("Adicionado ao carrinho", { action: { label: "Ver carrinho", onClick: () => navigate({ to: "/carrinho" }) } }),
-      onError: () => toast.error("Não foi possível adicionar ao carrinho."),
-    });
+    if (!user) {
+      signInFirst();
+    } else if (inCart) {
+      navigate({ to: "/carrinho" });
+    } else {
+      cart.add.mutate(product.id, {
+        onSuccess: () => toast.success("Adicionado ao carrinho", { action: { label: "Ver carrinho", onClick: () => navigate({ to: "/carrinho" }) } }),
+        onError: () => toast.error("Não foi possível adicionar ao carrinho."),
+      });
+    }
   };
 
   const gallery = [

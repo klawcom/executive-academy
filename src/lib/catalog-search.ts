@@ -8,10 +8,10 @@ export const catalogSearchSchema = z.object({
 });
 
 export interface CatalogSearch {
-  q?: string;
-  categoria?: string;
-  ordem?: string;
-  tipo?: string;
+  q?: string | undefined;
+  categoria?: string | undefined;
+  ordem?: string | undefined;
+  tipo?: string | undefined;
 }
 
 /** Applies a change to the catalog filters, dropping the ones that were cleared. */

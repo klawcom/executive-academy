@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as CombosRouteImport } from './routes/combos'
@@ -19,14 +20,24 @@ import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedCarrinhoRouteImport } from './routes/_authenticated/carrinho'
 import { Route as InstitucionalSlugRouteImport } from './routes/institucional/$slug'
 import { Route as ProdutoSlugRouteImport } from './routes/produto/$slug'
+import { Route as AuthenticatedContaIndexRouteImport } from './routes/_authenticated/conta.index'
+import { Route as AuthenticatedContaBibliotecaRouteImport } from './routes/_authenticated/conta.biblioteca'
+import { Route as AuthenticatedContaCursosRouteImport } from './routes/_authenticated/conta.cursos'
+import { Route as AuthenticatedContaSuporteRouteImport } from './routes/_authenticated/conta.suporte'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CadastroRoute = CadastroRouteImport.update({
@@ -74,6 +85,16 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCarrinhoRoute = AuthenticatedCarrinhoRouteImport.update({
+  id: '/carrinho',
+  path: '/carrinho',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const InstitucionalSlugRoute = InstitucionalSlugRouteImport.update({
   id: '/institucional/$slug',
   path: '/institucional/$slug',
@@ -84,6 +105,29 @@ const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
   path: '/produto/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedContaIndexRoute = AuthenticatedContaIndexRouteImport.update({
+  id: '/conta/',
+  path: '/conta/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedContaBibliotecaRoute =
+  AuthenticatedContaBibliotecaRouteImport.update({
+    id: '/conta/biblioteca',
+    path: '/conta/biblioteca',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedContaCursosRoute =
+  AuthenticatedContaCursosRouteImport.update({
+    id: '/conta/cursos',
+    path: '/conta/cursos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedContaSuporteRoute =
+  AuthenticatedContaSuporteRouteImport.update({
+    id: '/conta/suporte',
+    path: '/conta/suporte',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -106,9 +150,15 @@ export interface FileRoutesByFullPath {
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/carrinho': typeof AuthenticatedCarrinhoRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/conta/biblioteca': typeof AuthenticatedContaBibliotecaRoute
+  '/conta/cursos': typeof AuthenticatedContaCursosRoute
+  '/conta/suporte': typeof AuthenticatedContaSuporteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/conta/': typeof AuthenticatedContaIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesByTo {
@@ -122,14 +172,21 @@ export interface FileRoutesByTo {
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/carrinho': typeof AuthenticatedCarrinhoRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/conta/biblioteca': typeof AuthenticatedContaBibliotecaRoute
+  '/conta/cursos': typeof AuthenticatedContaCursosRoute
+  '/conta/suporte': typeof AuthenticatedContaSuporteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/conta': typeof AuthenticatedContaIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/cadastro': typeof CadastroRoute
   '/catalogo': typeof CatalogoRoute
   '/combos': typeof CombosRoute
@@ -139,9 +196,15 @@ export interface FileRoutesById {
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/carrinho': typeof AuthenticatedCarrinhoRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/_authenticated/conta/biblioteca': typeof AuthenticatedContaBibliotecaRoute
+  '/_authenticated/conta/cursos': typeof AuthenticatedContaCursosRoute
+  '/_authenticated/conta/suporte': typeof AuthenticatedContaSuporteRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/_authenticated/conta/': typeof AuthenticatedContaIndexRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
 }
 export interface FileRouteTypes {
@@ -157,9 +220,15 @@ export interface FileRouteTypes {
     | '/recuperar-senha'
     | '/reset-password'
     | '/sobre'
+    | '/admin'
+    | '/carrinho'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/conta/biblioteca'
+    | '/conta/cursos'
+    | '/conta/suporte'
     | '/api/public/version'
+    | '/conta/'
     | '/api/public/media/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -173,13 +242,20 @@ export interface FileRouteTypes {
     | '/recuperar-senha'
     | '/reset-password'
     | '/sobre'
+    | '/admin'
+    | '/carrinho'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/conta/biblioteca'
+    | '/conta/cursos'
+    | '/conta/suporte'
     | '/api/public/version'
+    | '/conta'
     | '/api/public/media/$'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/cadastro'
     | '/catalogo'
     | '/combos'
@@ -189,14 +265,21 @@ export interface FileRouteTypes {
     | '/recuperar-senha'
     | '/reset-password'
     | '/sobre'
+    | '/_authenticated/admin'
+    | '/_authenticated/carrinho'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/_authenticated/conta/biblioteca'
+    | '/_authenticated/conta/cursos'
+    | '/_authenticated/conta/suporte'
     | '/api/public/version'
+    | '/_authenticated/conta/'
     | '/api/public/media/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   CadastroRoute: typeof CadastroRoute
   CatalogoRoute: typeof CatalogoRoute
   CombosRoute: typeof CombosRoute
@@ -219,6 +302,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cadastro': {
@@ -284,6 +374,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/carrinho': {
+      id: '/_authenticated/carrinho'
+      path: '/carrinho'
+      fullPath: '/carrinho'
+      preLoaderRoute: typeof AuthenticatedCarrinhoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/institucional/$slug': {
       id: '/institucional/$slug'
       path: '/institucional/$slug'
@@ -297,6 +401,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/produto/$slug'
       preLoaderRoute: typeof ProdutoSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/conta/': {
+      id: '/_authenticated/conta/'
+      path: '/conta'
+      fullPath: '/conta/'
+      preLoaderRoute: typeof AuthenticatedContaIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/conta/biblioteca': {
+      id: '/_authenticated/conta/biblioteca'
+      path: '/conta/biblioteca'
+      fullPath: '/conta/biblioteca'
+      preLoaderRoute: typeof AuthenticatedContaBibliotecaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/conta/cursos': {
+      id: '/_authenticated/conta/cursos'
+      path: '/conta/cursos'
+      fullPath: '/conta/cursos'
+      preLoaderRoute: typeof AuthenticatedContaCursosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/conta/suporte': {
+      id: '/_authenticated/conta/suporte'
+      path: '/conta/suporte'
+      fullPath: '/conta/suporte'
+      preLoaderRoute: typeof AuthenticatedContaSuporteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/version': {
       id: '/api/public/version'
@@ -315,8 +447,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedCarrinhoRoute: typeof AuthenticatedCarrinhoRoute
+  AuthenticatedContaBibliotecaRoute: typeof AuthenticatedContaBibliotecaRoute
+  AuthenticatedContaCursosRoute: typeof AuthenticatedContaCursosRoute
+  AuthenticatedContaSuporteRoute: typeof AuthenticatedContaSuporteRoute
+  AuthenticatedContaIndexRoute: typeof AuthenticatedContaIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedCarrinhoRoute: AuthenticatedCarrinhoRoute,
+  AuthenticatedContaBibliotecaRoute: AuthenticatedContaBibliotecaRoute,
+  AuthenticatedContaCursosRoute: AuthenticatedContaCursosRoute,
+  AuthenticatedContaSuporteRoute: AuthenticatedContaSuporteRoute,
+  AuthenticatedContaIndexRoute: AuthenticatedContaIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   CadastroRoute: CadastroRoute,
   CatalogoRoute: CatalogoRoute,
   CombosRoute: CombosRoute,
