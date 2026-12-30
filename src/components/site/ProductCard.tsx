@@ -1,0 +1,81 @@
+import { Link } from "@tanstack/react-router";
+
+import { Seal } from "@/components/brand/Seal";
+import type { ProductSummary } from "@/lib/catalog.functions";
+import { discountPercent, effectivePrice, formatMoney, PRODUCT_TYPE_LABEL } from "@/lib/format";
+
+/** Cover with the official seal as a quiet corner mark; a product without a cover shows the seal itself. */
+export function ProductCover({ product, priority = false }: { product: Pick<ProductSummary, "cover_url" | "title" | "type">; priority?: boolean }) {
+  return (
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+      {product.cover_url ? (
+        <img
+          src={product.cover_url}
+          alt={`Capa de ${product.title}`}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          className="size-full object-cover"
+        />
+      ) : (
+        <div className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-transparent">
+          <Seal decorative className="size-24 opacity-90" />
+        </div>
+      )}
+      {product.cover_url && product.type !== "ebook" ? (
+        <Seal decorative className="absolute bottom-2 right-2 size-10 drop-shadow-md" />
+      ) : null}
+    </div>
+  );
+}
+
+export function PriceTag({ price, promoPrice, currency, size = "md" }: { price: number; promoPrice: number | null; currency: string; size?: "md" | "lg" }) {
+  const discount = discountPercent(price, promoPrice);
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+      <span className={size === "lg" ? "font-display text-3xl font-extrabold" : "font-display text-xl font-bold"}>
+        {formatMoney(effectivePrice(price, promoPrice), currency)}
+      </span>
+      {discount !== null ? (
+        <>
+          <span className="text-sm text-muted-foreground line-through">{formatMoney(price, currency)}</span>
+          <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-brand-foreground">-{discount}%</span>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+export function ProductCard({ product }: { product: ProductSummary }) {
+  return (
+    <Link
+      to="/produto/$slug"
+      params={{ slug: product.slug }}
+      className="surface group flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+    >
+      <ProductCover product={product} />
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <p className="eyebrow">
+          {PRODUCT_TYPE_LABEL[product.type] ?? product.type}
+          {product.category ? ` · ${product.category.name}` : ""}
+        </p>
+        <h3 className="text-lg font-bold leading-snug group-hover:underline">{product.title}</h3>
+        {product.short_description ? (
+          <p className="line-clamp-2 text-sm text-muted-foreground">{product.short_description}</p>
+        ) : null}
+        <div className="mt-auto pt-2">
+          <PriceTag price={product.price} promoPrice={product.promo_price} currency={product.currency} />
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+export function ProductGrid({ products }: { products: ProductSummary[] }) {
+  return (
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  );
+}
