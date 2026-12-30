@@ -15,6 +15,13 @@
       "when": 1798604286637,
       "tag": "0001_catalog_helpers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798623910419,
+      "tag": "0002_product_media_read_admin_only",
+      "breakpoints": true
     }
   ]
 }
