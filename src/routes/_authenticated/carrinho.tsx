@@ -52,8 +52,8 @@ function CartPage() {
   return (
     <SiteLayout>
       <Container className="py-10">
-        <div className="mb-8">
-          <h1 className="text-3xl font-extrabold sm:text-4xl">Carrinho</h1>
+        <div className="mb-6">
+          <h1 className="text-2xl font-extrabold sm:text-3xl">Carrinho</h1>
           <p className="mt-1 text-muted-foreground">Revise os conteúdos selecionados antes de finalizar a compra.</p>
         </div>
 

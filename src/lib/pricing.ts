@@ -70,6 +70,7 @@ export function calculateCartTotals(
     promo_price: number | null;
   }[],
   coupon: CouponInput | null,
+  pixDiscountPercent = 0,
 ): CalculatedTotals {
   const priced: PricedCartItem[] = rawItems.map((it) => ({
     productId: it.id,
@@ -81,53 +82,69 @@ export function calculateCartTotals(
   }));
 
   const subtotal = roundMoney(priced.reduce((acc, it) => acc + it.unitPrice, 0));
-  if (!coupon || priced.length === 0) {
+  if (priced.length === 0) {
     return {
-      subtotal,
+      subtotal: 0,
       discountTotal: 0,
-      total: subtotal,
-      items: priced.map((it) => ({ ...it, discountAmount: 0, lineTotal: it.unitPrice })),
+      total: 0,
+      items: [],
     };
   }
 
-  const eligibleSet = new Set(coupon.eligibleProductIds);
-  const isEligible = (productId: string) => eligibleSet.size === 0 || eligibleSet.has(productId);
-  const eligibleSubtotal = roundMoney(
-    priced.filter((it) => isEligible(it.productId)).reduce((acc, it) => acc + it.unitPrice, 0),
-  );
+  let couponItems = priced.map((it) => ({ ...it, discountAmount: 0, lineTotal: it.unitPrice }));
+  if (coupon) {
+    const eligibleSet = new Set(coupon.eligibleProductIds);
+    const isEligible = (productId: string) => eligibleSet.size === 0 || eligibleSet.has(productId);
+    const eligibleSubtotal = roundMoney(
+      priced.filter((it) => isEligible(it.productId)).reduce((acc, it) => acc + it.unitPrice, 0),
+    );
 
-  let discountTotal = 0;
-  if (eligibleSubtotal > 0) {
-    if (coupon.type === "percent") {
-      discountTotal = roundMoney(eligibleSubtotal * (Math.min(100, coupon.value) / 100));
-    } else {
-      discountTotal = roundMoney(Math.min(eligibleSubtotal, coupon.value));
+    let discountTotal = 0;
+    if (eligibleSubtotal > 0) {
+      if (coupon.type === "percent") {
+        discountTotal = roundMoney(eligibleSubtotal * (Math.min(100, coupon.value) / 100));
+      } else {
+        discountTotal = roundMoney(Math.min(eligibleSubtotal, coupon.value));
+      }
     }
+
+    let remainingDiscount = discountTotal;
+    couponItems = priced.map((it, idx) => {
+      if (!isEligible(it.productId) || eligibleSubtotal <= 0 || remainingDiscount <= 0) {
+        return { ...it, discountAmount: 0, lineTotal: it.unitPrice };
+      }
+      const isLastEligible = priced.slice(idx + 1).every((next) => !isEligible(next.productId));
+      const itemDiscount = isLastEligible
+        ? roundMoney(Math.min(it.unitPrice, remainingDiscount))
+        : roundMoney(Math.min(it.unitPrice, (it.unitPrice / eligibleSubtotal) * discountTotal));
+      remainingDiscount = roundMoney(remainingDiscount - itemDiscount);
+      return {
+        ...it,
+        discountAmount: itemDiscount,
+        lineTotal: roundMoney(Math.max(0, it.unitPrice - itemDiscount)),
+      };
+    });
   }
 
-  let remainingDiscount = discountTotal;
-  const items = priced.map((it, idx) => {
-    if (!isEligible(it.productId) || eligibleSubtotal <= 0 || remainingDiscount <= 0) {
-      return { ...it, discountAmount: 0, lineTotal: it.unitPrice };
-    }
-    const isLastEligible = priced.slice(idx + 1).every((next) => !isEligible(next.productId));
-    const itemDiscount = isLastEligible
-      ? roundMoney(Math.min(it.unitPrice, remainingDiscount))
-      : roundMoney(Math.min(it.unitPrice, (it.unitPrice / eligibleSubtotal) * discountTotal));
-    remainingDiscount = roundMoney(remainingDiscount - itemDiscount);
-    return {
-      ...it,
-      discountAmount: itemDiscount,
-      lineTotal: roundMoney(Math.max(0, it.unitPrice - itemDiscount)),
-    };
-  });
+  const pct = Math.max(0, Math.min(100, pixDiscountPercent));
+  const finalItems =
+    pct > 0
+      ? couponItems.map((it) => {
+          const pixDiscount = roundMoney(it.lineTotal * (pct / 100));
+          return {
+            ...it,
+            discountAmount: roundMoney(it.discountAmount + pixDiscount),
+            lineTotal: roundMoney(Math.max(0, it.lineTotal - pixDiscount)),
+          };
+        })
+      : couponItems;
 
-  const finalDiscount = roundMoney(items.reduce((acc, it) => acc + it.discountAmount, 0));
+  const finalDiscount = roundMoney(finalItems.reduce((acc, it) => acc + it.discountAmount, 0));
   return {
     subtotal,
     discountTotal: finalDiscount,
     total: roundMoney(Math.max(0, subtotal - finalDiscount)),
-    items,
+    items: finalItems,
   };
 }
 

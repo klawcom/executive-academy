@@ -98,9 +98,9 @@ export function CatalogView({ title, description, fixedType, search, onSearch }:
 
   return (
     <Container className="py-10">
-      <header className="mb-8 max-w-3xl space-y-2">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{title}</h1>
-        <p className="text-lg text-muted-foreground">{description}</p>
+      <header className="mb-6 max-w-3xl space-y-1.5">
+        <h1 className="text-2xl font-extrabold sm:text-3xl">{title}</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">{description}</p>
       </header>
 
       <div className="surface-flat mb-8 grid gap-3 p-4 md:grid-cols-[minmax(0,1fr)_auto_auto_auto] md:items-center">

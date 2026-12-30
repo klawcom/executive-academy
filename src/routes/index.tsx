@@ -74,11 +74,11 @@ function Index() {
             ) : null}
             <div className="relative space-y-6">
               <p className="eyebrow">{BRAND.tagline}</p>
-              <h1 className="text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">
+              <h1 className="text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-5xl">
                 {hero?.title || home["hero_title"] || BRAND.slogan}
               </h1>
               {hero?.subtitle || home["hero_subtitle"] ? (
-                <p className="max-w-xl text-lg text-muted-foreground">{hero?.subtitle || home["hero_subtitle"]}</p>
+                <p className="max-w-xl text-base text-muted-foreground">{hero?.subtitle || home["hero_subtitle"]}</p>
               ) : null}
               <div className="flex flex-wrap gap-3">
                 {hero?.cta_label && hero.cta_url ? (
@@ -122,7 +122,7 @@ function Index() {
               <div key={promo.id} className="surface relative overflow-hidden p-8">
                 {promo.image_url ? <img src={promo.image_url} alt="" aria-hidden loading="lazy" className="absolute inset-0 size-full object-cover opacity-20" /> : null}
                 <div className="relative space-y-3">
-                  <h3 className="text-2xl font-extrabold">{promo.title}</h3>
+                  <h3 className="text-xl font-extrabold">{promo.title}</h3>
                   {promo.subtitle ? <p className="text-muted-foreground">{promo.subtitle}</p> : null}
                   {promo.cta_label && promo.cta_url ? (
                     <Button asChild>

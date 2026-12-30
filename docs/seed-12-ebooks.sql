@@ -1,5 +1,5 @@
 -- EXECUTIVE ACADEMY — Seed idempotente dos 12 e-books do Google Drive
--- Preço padrão: R$ 9,90 | Desconto de 20% no Pix (R$ 7,92) + cupom PIX20
+-- Preço padrão: R$ 9,90 | Desconto de 20% aplicado na condição Pix (R$ 7,92) no checkout
 -- Execute este script no SQL Editor do banco (Lovable Cloud / Supabase)
 
 DO $$
@@ -25,11 +25,11 @@ BEGIN
   LOOP
     -- 1. Insere ou atualiza como draft primeiro (o trigger exige PDF validado antes de publicar)
     INSERT INTO public.products (title, slug, type, price, promo_price, currency, status, is_featured)
-    VALUES (v_item.title, v_item.slug, 'ebook', 9.90, 7.92, 'BRL', 'draft', true)
+    VALUES (v_item.title, v_item.slug, 'ebook', 9.90, NULL, 'BRL', 'draft', true)
     ON CONFLICT (slug) DO UPDATE
       SET title = EXCLUDED.title,
           price = EXCLUDED.price,
-          promo_price = EXCLUDED.promo_price,
+          promo_price = NULL,
           is_featured = EXCLUDED.is_featured
     RETURNING id INTO v_product_id;
 
@@ -55,11 +55,3 @@ BEGIN
      WHERE id = v_product_id;
   END LOOP;
 END $$;
-
--- Cupom de 20% para Pix
-INSERT INTO public.coupons (code, type, value, is_active)
-VALUES ('PIX20', 'percent', 20, true)
-ON CONFLICT (code) DO UPDATE
-  SET type = EXCLUDED.type,
-      value = EXCLUDED.value,
-      is_active = EXCLUDED.is_active;

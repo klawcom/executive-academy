@@ -30,16 +30,25 @@ export function ProductCover({ product, priority = false }: { product: Pick<Prod
 
 export function PriceTag({ price, promoPrice, currency, size = "md" }: { price: number; promoPrice: number | null; currency: string; size?: "md" | "lg" }) {
   const discount = discountPercent(price, promoPrice);
+  const current = effectivePrice(price, promoPrice);
+  const pixPrice = Math.round(current * 80) / 100;
   return (
-    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-      <span className={size === "lg" ? "font-display text-3xl font-extrabold" : "font-display text-xl font-bold"}>
-        {formatMoney(effectivePrice(price, promoPrice), currency)}
-      </span>
-      {discount !== null ? (
-        <>
-          <span className="text-sm text-muted-foreground line-through">{formatMoney(price, currency)}</span>
-          <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-brand-foreground">-{discount}%</span>
-        </>
+    <div className="space-y-1">
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span className={size === "lg" ? "font-display text-2xl font-extrabold" : "font-display text-lg font-bold"}>
+          {formatMoney(current, currency)}
+        </span>
+        {discount !== null ? (
+          <>
+            <span className="text-sm text-muted-foreground line-through">{formatMoney(price, currency)}</span>
+            <span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-brand-foreground">-{discount}%</span>
+          </>
+        ) : null}
+      </div>
+      {current > 0 ? (
+        <p className="text-xs font-medium text-success">
+          {formatMoney(pixPrice, currency)} no Pix (-20%)
+        </p>
       ) : null}
     </div>
   );
@@ -58,9 +67,9 @@ export function ProductCard({ product }: { product: ProductSummary }) {
           {PRODUCT_TYPE_LABEL[product.type] ?? product.type}
           {product.category ? ` · ${product.category.name}` : ""}
         </p>
-        <h3 className="text-lg font-bold leading-snug group-hover:underline">{product.title}</h3>
+        <h3 className="line-clamp-2 text-base font-bold leading-snug group-hover:underline">{product.title}</h3>
         {product.short_description ? (
-          <p className="line-clamp-2 text-sm text-muted-foreground">{product.short_description}</p>
+          <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{product.short_description}</p>
         ) : null}
         <div className="mt-auto pt-2">
           <PriceTag price={product.price} promoPrice={product.promo_price} currency={product.currency} />

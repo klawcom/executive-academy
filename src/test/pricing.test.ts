@@ -51,6 +51,14 @@ describe("calculateCartTotals", () => {
     expect(res.items[0]?.lineTotal).toBe(150);
     expect(res.items[1]?.lineTotal).toBe(60);
   });
+  it("applies 20% Pix discount only when Pix is selected", () => {
+    const ebook = [{ id: "e1", title: "E-book", type: "ebook", cover_url: null, price: 9.9, promo_price: null }];
+    const cardRes = calculateCartTotals(ebook, null, 0);
+    expect(cardRes.total).toBe(9.9);
+    const pixRes = calculateCartTotals(ebook, null, 20);
+    expect(pixRes.discountTotal).toBe(1.98);
+    expect(pixRes.total).toBe(7.92);
+  });
 });
 
 describe("validateCouponForCart", () => {

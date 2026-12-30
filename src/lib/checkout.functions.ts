@@ -169,7 +169,16 @@ export const applyCartCoupon = createServerFn({ method: "POST" })
 
 export const createCheckoutOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  .inputValidator((data) =>
+    z
+      .object({
+        paymentMethod: z.enum(["pix", "card"]).default("card"),
+      })
+      .optional()
+      .default({ paymentMethod: "card" })
+      .parse(data),
+  )
+  .handler(async ({ context, data }) => {
     const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
     const { getPaymentGateway } = await import("./payment-gateway.server");
 
@@ -228,7 +237,8 @@ export const createCheckoutOrder = createServerFn({ method: "POST" })
       }
     }
 
-    const totals = calculateCartTotals(liveProducts, coupon);
+    const pixDiscountPercent = data.paymentMethod === "pix" ? 20 : 0;
+    const totals = calculateCartTotals(liveProducts, coupon, pixDiscountPercent);
 
     // Resolve bundle snapshots for any combo in the order
     const bundleIds = liveProducts.filter((p) => p.type === "bundle").map((p) => p.id);
@@ -260,6 +270,7 @@ export const createCheckoutOrder = createServerFn({ method: "POST" })
         currency: "BRL",
         coupon_id: coupon?.id ?? null,
         coupon_code: coupon?.code ?? null,
+        payment_method: data.paymentMethod,
       })
       .select("id, order_number")
       .single();

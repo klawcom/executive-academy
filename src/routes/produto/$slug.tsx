@@ -168,8 +168,8 @@ function ProductPage() {
                 {PRODUCT_TYPE_LABEL[product.type]}
                 {product.category ? ` · ${product.category.name}` : ""}
               </p>
-              <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">{product.title}</h1>
-              {product.short_description ? <p className="text-lg text-muted-foreground">{product.short_description}</p> : null}
+              <h1 className="text-2xl font-extrabold leading-tight sm:text-3xl">{product.title}</h1>
+              {product.short_description ? <p className="text-base text-muted-foreground">{product.short_description}</p> : null}
             </div>
 
             <div className="surface space-y-5 p-6">
