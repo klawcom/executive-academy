@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { authenticateApiRequest, ApiAuthError } from "@/lib/api-auth.server";
+import { verifyEbookTicket } from "@/lib/ebook-ticket.server";
 import { fetchDriveFileStream } from "@/lib/google-drive.server";
 
 /**
@@ -15,11 +16,6 @@ export const Route = createFileRoute("/api/ebooks/$productId")({
     handlers: {
       GET: async ({ request, params }) => {
         try {
-          const auth = await authenticateApiRequest(request, false);
-          if (!auth.userId) {
-            return Response.json({ error: "Autenticação necessária." }, { status: 401 });
-          }
-
           const productId = params.productId;
           if (!/^[0-9a-f-]{36}$/i.test(productId)) {
             return Response.json({ error: "Produto inválido." }, { status: 400 });
@@ -27,9 +23,25 @@ export const Route = createFileRoute("/api/ebooks/$productId")({
 
           const url = new URL(request.url);
           const action = url.searchParams.get("action") === "download" ? "download" : "read";
+          const ticket = url.searchParams.get("ticket");
+
+          let userId: string | null = null;
+          if (ticket) {
+            userId = await verifyEbookTicket(ticket, productId, action);
+            if (!userId) {
+              return Response.json({ error: "Link temporário expirado ou inválido." }, { status: 401 });
+            }
+          } else {
+            const auth = await authenticateApiRequest(request, false);
+            userId = auth.userId;
+          }
+
+          if (!userId) {
+            return Response.json({ error: "Autenticação necessária." }, { status: 401 });
+          }
 
           const { data: allowed } = await supabaseAdmin.rpc("has_access", {
-            _user_id: auth.userId,
+            _user_id: userId,
             _product_id: productId,
           });
           if (!allowed) {
@@ -83,7 +95,7 @@ export const Route = createFileRoute("/api/ebooks/$productId")({
           }
 
           await supabaseAdmin.from("asset_access_logs").insert({
-            user_id: auth.userId,
+            user_id: userId,
             asset_id: asset.id,
             product_id: productId,
             action,

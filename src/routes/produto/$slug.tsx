@@ -228,6 +228,18 @@ function ProductPage() {
               ) : null}
             </div>
 
+            <div className="surface-flat space-y-2 p-5">
+              <p className="eyebrow">Sobre este {PRODUCT_TYPE_LABEL[product.type]?.toLowerCase() ?? "produto"}</p>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+                {product.description.trim() ||
+                  (product.type === "ebook"
+                    ? `${product.title} reúne conteúdo prático e estruturado em formato PDF, ideal para consulta rápida e aplicação no dia a dia. Após a confirmação do pagamento, o material fica disponível com acesso vitalício na sua biblioteca.`
+                    : product.type === "bundle"
+                      ? `${product.title} reúne conteúdos selecionados em um único pacote com acesso vitalício na plataforma.`
+                      : `${product.title} apresenta aulas organizadas em módulos objetivos para você estudar no seu ritmo, com acesso vitalício.`)}
+              </p>
+            </div>
+
             {product.type === "ebook" && (product.author || product.page_count) ? (
               <dl className="surface-flat grid grid-cols-3 gap-4 p-5 text-sm">
                 {product.author ? <div><dt className="text-muted-foreground">Autor</dt><dd className="font-bold">{product.author}</dd></div> : null}

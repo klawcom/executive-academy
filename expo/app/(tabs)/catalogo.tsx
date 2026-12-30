@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, TextInput, Vi
 
 import { Text } from "@/components/ui/Text";
 import { getMobileCatalog, type GetMobileCatalogOutput } from "@/lib/api.gen";
+import { resolveMediaUrl } from "@/lib/media";
 import { sampleCatalog, useSampleData } from "@/lib/sample-data";
 import { useThemeColors } from "@/lib/theme";
 
@@ -108,8 +109,8 @@ export default function CatalogScreen() {
       ) : (
         items.map((item) => (
           <View key={item.id} className="overflow-hidden rounded-2xl border border-border bg-card">
-            {item.coverUrl ? (
-              <Image source={{ uri: item.coverUrl }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
+            {resolveMediaUrl(item.coverUrl) ? (
+              <Image source={{ uri: resolveMediaUrl(item.coverUrl)! }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
             ) : null}
             <View className="items-center p-4 gap-1.5">
               <Text className="text-center text-xs font-bold uppercase text-primary">

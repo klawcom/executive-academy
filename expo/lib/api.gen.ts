@@ -35,6 +35,18 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface CreateMobileEbookTicketInput {
+  id: string;
+  action: "read" | "download";
+}
+export interface CreateMobileEbookTicketOutput {
+  ticket: string;
+}
+export function createMobileEbookTicket(input: CreateMobileEbookTicketInput): Promise<CreateMobileEbookTicketOutput> {
+  const { id, ...rest } = input;
+  return api.post<CreateMobileEbookTicketOutput>(`/api/public/mobile-ebook/${encodeURIComponent(String(id))}`, rest);
+}
+
 export interface CreateMobileSupportTicketInput {
   category: "access" | "payment" | "refund" | "content" | "account" | "other";
   subject: string;

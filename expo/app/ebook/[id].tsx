@@ -1,11 +1,10 @@
-import { File as ExpoFile, Paths } from "expo-file-system";
 import { Stack, useLocalSearchParams } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, ScrollView, View } from "react-native";
 
 import { Text } from "@/components/ui/Text";
-import { getMobileEbookDetail, type GetMobileEbookDetailOutput } from "@/lib/api.gen";
+import { createMobileEbookTicket, getMobileEbookDetail, type GetMobileEbookDetailOutput } from "@/lib/api.gen";
 import { SAMPLE_EBOOK, useSampleData } from "@/lib/sample-data";
 import { getAccessToken } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
@@ -71,19 +70,16 @@ export default function EbookDetailScreen() {
           return;
         }
 
-        const targetName = (ebook?.fileName || `ebook-${id}.pdf`).replace(/[^A-Za-z0-9._-]/g, "-");
-        const dest = new ExpoFile(Paths.cache, targetName);
-        const downloaded = await ExpoFile.downloadFileAsync(endpoint, dest, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        await WebBrowser.openBrowserAsync(downloaded.uri);
+        const { ticket } = await createMobileEbookTicket({ id, action });
+        const signedUrl = `${endpoint}&ticket=${encodeURIComponent(ticket)}`;
+        await WebBrowser.openBrowserAsync(signedUrl);
       } catch (err) {
         setActionError(err instanceof Error ? err.message : "Não foi possível abrir o e-book.");
       } finally {
         setOpening(false);
       }
     },
-    [id, ebook?.fileName],
+    [id],
   );
 
   return (

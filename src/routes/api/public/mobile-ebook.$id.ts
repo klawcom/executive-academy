@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
-import { apiError, apiGet, apiHandlers } from "@/lib/api-route";
+import { apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
+import { createEbookTicket } from "@/lib/ebook-ticket.server";
 
 export const handlers = apiHandlers(
   apiGet({
@@ -49,6 +50,45 @@ export const handlers = apiHandlers(
         allowDownload: asset?.allow_download ?? false,
         fileName: asset?.file_name ?? null,
       };
+    },
+  }),
+  apiPost({
+    name: "createMobileEbookTicket",
+    input: z.object({
+      id: z.string().uuid(),
+      action: z.enum(["read", "download"]),
+    }),
+    output: z.object({
+      ticket: z.string(),
+    }),
+    handler: async ({ supabase, userId, input }) => {
+      const { data: allowed } = await supabase.rpc("has_access", {
+        _user_id: userId,
+        _product_id: input.id,
+      });
+      if (!allowed) throw apiError(403, "Você não possui acesso ativo a este e-book.");
+
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: asset } = await supabaseAdmin
+        .from("digital_assets")
+        .select("allow_read, allow_download")
+        .eq("product_id", input.id)
+        .eq("kind", "ebook_pdf")
+        .maybeSingle();
+
+      if (input.action === "read" && asset && !asset.allow_read) {
+        throw apiError(403, "Leitura online não habilitada.");
+      }
+      if (input.action === "download" && (!asset || !asset.allow_download)) {
+        throw apiError(403, "Download não habilitado.");
+      }
+
+      const ticket = await createEbookTicket({
+        userId,
+        productId: input.id,
+        action: input.action,
+      });
+      return { ticket };
     },
   }),
 );

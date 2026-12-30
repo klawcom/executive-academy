@@ -6,6 +6,7 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from "
 import { AuthGate } from "@/components/AuthGate";
 import { Text } from "@/components/ui/Text";
 import { getMobileMyContents, type GetMobileMyContentsOutput } from "@/lib/api.gen";
+import { resolveMediaUrl } from "@/lib/media";
 import { SAMPLE_CONTENTS, useSampleData } from "@/lib/sample-data";
 import { useSession } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
@@ -94,8 +95,8 @@ export default function MyContentsScreen() {
               onPress={() => router.push({ pathname: "/curso/[id]", params: { id: course.productId } })}
               className="overflow-hidden rounded-2xl border border-border bg-card"
             >
-              {course.coverUrl ? (
-                <Image source={{ uri: course.coverUrl }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
+              {resolveMediaUrl(course.coverUrl) ? (
+                <Image source={{ uri: resolveMediaUrl(course.coverUrl)! }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
               ) : null}
               <View className="items-center p-4 gap-1.5">
                 <Text className="text-center text-xs font-bold uppercase text-primary">Curso · Acesso vitalício</Text>
@@ -126,8 +127,8 @@ export default function MyContentsScreen() {
               onPress={() => router.push({ pathname: "/ebook/[id]", params: { id: ebook.productId } })}
               className="overflow-hidden rounded-2xl border border-border bg-card"
             >
-              {ebook.coverUrl ? (
-                <Image source={{ uri: ebook.coverUrl }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
+              {resolveMediaUrl(ebook.coverUrl) ? (
+                <Image source={{ uri: resolveMediaUrl(ebook.coverUrl)! }} style={{ width: "100%", aspectRatio: 1 }} contentFit="contain" />
               ) : null}
               <View className="items-center p-4 gap-1.5">
                 <Text className="text-center text-xs font-bold uppercase text-primary">E-book · Acesso vitalício</Text>
