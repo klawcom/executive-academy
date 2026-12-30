@@ -6,6 +6,7 @@ import { ActivityIndicator, Platform, Pressable, ScrollView, View } from "react-
 
 import { Text } from "@/components/ui/Text";
 import { getMobileEbookDetail, type GetMobileEbookDetailOutput } from "@/lib/api.gen";
+import { SAMPLE_EBOOK, useSampleData } from "@/lib/sample-data";
 import { getAccessToken } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
 
@@ -19,6 +20,7 @@ declare const window: {
 
 export default function EbookDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const sample = useSampleData();
   const colors = useThemeColors();
   const [ebook, setEbook] = useState<GetMobileEbookDetailOutput | null>(null);
   const [loading, setLoading] = useState(true);
@@ -28,12 +30,18 @@ export default function EbookDetailScreen() {
 
   useEffect(() => {
     if (!id) return;
+    if (sample) {
+      setError(null);
+      setEbook(SAMPLE_EBOOK);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     getMobileEbookDetail({ id })
       .then(setEbook)
       .catch((err) => setError(err instanceof Error ? err.message : "Não foi possível carregar este e-book."))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, sample]);
 
   const openProtectedPdf = useCallback(
     async (action: "read" | "download") => {

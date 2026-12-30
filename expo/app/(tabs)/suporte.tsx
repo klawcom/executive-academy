@@ -8,6 +8,7 @@ import {
   getMobileSupportTickets,
   type GetMobileSupportTicketsOutput,
 } from "@/lib/api.gen";
+import { SAMPLE_TICKETS, useSampleData } from "@/lib/sample-data";
 import { useSession } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
 
@@ -21,6 +22,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 export default function SupportScreen() {
   const { session, loading: authLoading } = useSession();
+  const sample = useSampleData();
   const colors = useThemeColors();
   const [tickets, setTickets] = useState<GetMobileSupportTicketsOutput["tickets"]>([]);
   const [loading, setLoading] = useState(false);
@@ -30,7 +32,14 @@ export default function SupportScreen() {
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!session) return;
+    if (sample) {
+      setTickets(SAMPLE_TICKETS);
+      return;
+    }
+    if (!session) {
+      setTickets([]);
+      return;
+    }
     setLoading(true);
     try {
       const res = await getMobileSupportTickets();
@@ -38,7 +47,7 @@ export default function SupportScreen() {
     } finally {
       setLoading(false);
     }
-  }, [session]);
+  }, [session, sample]);
 
   useEffect(() => {
     void load();
@@ -65,14 +74,14 @@ export default function SupportScreen() {
     }
   };
 
-  if (authLoading) {
+  if (!sample && authLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
         <ActivityIndicator color={colors.primary} />
       </View>
     );
   }
-  if (!session) return <AuthGate />;
+  if (!sample && !session) return <AuthGate />;
 
   return (
     <ScrollView

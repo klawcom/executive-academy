@@ -6,11 +6,13 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from "
 import { AuthGate } from "@/components/AuthGate";
 import { Text } from "@/components/ui/Text";
 import { getMobileMyContents, type GetMobileMyContentsOutput } from "@/lib/api.gen";
+import { SAMPLE_CONTENTS, useSampleData } from "@/lib/sample-data";
 import { useSession } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
 
 export default function MyContentsScreen() {
   const { session, loading: authLoading } = useSession();
+  const sample = useSampleData();
   const router = useRouter();
   const colors = useThemeColors();
   const [data, setData] = useState<GetMobileMyContentsOutput | null>(null);
@@ -18,7 +20,15 @@ export default function MyContentsScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!session) return;
+    if (sample) {
+      setError(null);
+      setData(SAMPLE_CONTENTS);
+      return;
+    }
+    if (!session) {
+      setData(null);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -29,13 +39,13 @@ export default function MyContentsScreen() {
     } finally {
       setLoading(false);
     }
-  }, [session]);
+  }, [session, sample]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  if (authLoading) {
+  if (!sample && authLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
         <ActivityIndicator color={colors.primary} />
@@ -43,7 +53,7 @@ export default function MyContentsScreen() {
     );
   }
 
-  if (!session) {
+  if (!sample && !session) {
     return <AuthGate />;
   }
 

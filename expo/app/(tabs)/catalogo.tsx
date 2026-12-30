@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, TextInput, Vi
 
 import { Text } from "@/components/ui/Text";
 import { getMobileCatalog, type GetMobileCatalogOutput } from "@/lib/api.gen";
+import { sampleCatalog, useSampleData } from "@/lib/sample-data";
 import { useThemeColors } from "@/lib/theme";
 
 const FILTERS = [
@@ -20,6 +21,7 @@ const TYPE_LABEL: Record<string, string> = {
 };
 
 export default function CatalogScreen() {
+  const sample = useSampleData();
   const colors = useThemeColors();
   const [type, setType] = useState<(typeof FILTERS)[number]["key"]>("all");
   const [query, setQuery] = useState("");
@@ -28,6 +30,12 @@ export default function CatalogScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    if (sample) {
+      setError(null);
+      setItems(sampleCatalog(type, query));
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -38,7 +46,7 @@ export default function CatalogScreen() {
     } finally {
       setLoading(false);
     }
-  }, [type, query]);
+  }, [type, query, sample]);
 
   useEffect(() => {
     void load();

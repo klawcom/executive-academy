@@ -4,24 +4,26 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, TextInput, View } from
 import { AuthGate } from "@/components/AuthGate";
 import { Text } from "@/components/ui/Text";
 import { deleteMobileAccount } from "@/lib/api.gen";
+import { SAMPLE_EMAIL, useSampleData } from "@/lib/sample-data";
 import { signOut, useSession } from "@/lib/supabase-auth";
 import { useThemeColors } from "@/lib/theme";
 
 export default function ProfileScreen() {
   const { session, loading } = useSession();
+  const sample = useSampleData();
   const colors = useThemeColors();
   const [confirmText, setConfirmText] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (loading) {
+  if (!sample && loading) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
         <ActivityIndicator color={colors.primary} />
       </View>
     );
   }
-  if (!session) return <AuthGate />;
+  if (!sample && !session) return <AuthGate />;
 
   const handleDelete = async () => {
     if (confirmText.trim().toUpperCase() !== "EXCLUIR") {
@@ -44,7 +46,7 @@ export default function ProfileScreen() {
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ padding: 16, gap: 20 }}>
       <View className="rounded-2xl border border-border bg-card p-5 gap-2">
         <Text className="text-xs font-bold uppercase tracking-wider text-primary">Conta conectada</Text>
-        <Text className="text-lg font-bold text-card-foreground">{session.user.email}</Text>
+        <Text className="text-lg font-bold text-card-foreground">{sample ? SAMPLE_EMAIL : session?.user.email}</Text>
         <Pressable
           onPress={() => void signOut()}
           className="mt-3 items-center rounded-xl border border-border bg-secondary py-3"
