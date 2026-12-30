@@ -11,6 +11,99 @@ import { supabase } from "@/integrations/supabase/client";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
+function PdfPageCanvas({
+  pdfDoc,
+  pageNumber,
+  scale,
+  fitWidth,
+  containerWidth,
+  scrollRoot,
+  onVisible,
+}: {
+  pdfDoc: pdfjsLib.PDFDocumentProxy;
+  pageNumber: number;
+  scale: number;
+  fitWidth: boolean;
+  containerWidth: number;
+  scrollRoot: HTMLDivElement | null;
+  onVisible: (page: number) => void;
+}) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [inView, setInView] = useState(pageNumber <= 2);
+  const [dimensions, setDimensions] = useState<{ width: number; height: number }>({
+    width: Math.max(280, containerWidth - 48),
+    height: Math.round(Math.max(280, containerWidth - 48) * 1.414),
+  });
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || !scrollRoot) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            if (entry.intersectionRatio >= 0.35) {
+              onVisible(pageNumber);
+            }
+          }
+        }
+      },
+      { root: scrollRoot, rootMargin: "500px 0px", threshold: [0, 0.35, 0.7] },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [scrollRoot, pageNumber, onVisible]);
+
+  useEffect(() => {
+    if (!inView) return;
+    let cancelled = false;
+
+    async function render() {
+      const pdfPage = await pdfDoc.getPage(pageNumber);
+      if (cancelled) return;
+      const baseViewport = pdfPage.getViewport({ scale: 1 });
+      const availableWidth = Math.max(280, containerWidth - 48);
+      const effectiveScale = fitWidth ? availableWidth / baseViewport.width : scale;
+      const viewport = pdfPage.getViewport({ scale: effectiveScale });
+      if (cancelled) return;
+
+      setDimensions({ width: Math.floor(viewport.width), height: Math.floor(viewport.height) });
+
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(viewport.width * dpr);
+      canvas.height = Math.floor(viewport.height * dpr);
+      canvas.style.width = `${Math.floor(viewport.width)}px`;
+      canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      await pdfPage.render({ canvas, canvasContext: ctx, viewport }).promise;
+    }
+
+    void render();
+    return () => {
+      cancelled = true;
+    };
+  }, [pdfDoc, pageNumber, scale, fitWidth, containerWidth, inView]);
+
+  return (
+    <div
+      ref={wrapperRef}
+      data-page={pageNumber}
+      style={{ width: dimensions.width, minHeight: dimensions.height }}
+      className="flex items-center justify-center rounded bg-background/40 shadow-md"
+    >
+      <canvas ref={canvasRef} aria-label={`Página ${pageNumber}`} className="rounded" />
+    </div>
+  );
+}
+
 export function PdfReader({
   productId,
   title,
@@ -23,7 +116,7 @@ export function PdfReader({
   onDownload?: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [page, setPage] = useState(1);
@@ -31,6 +124,7 @@ export function PdfReader({
   const [scale, setScale] = useState(1.1);
   const [fitWidth, setFitWidth] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
+  const [containerWidth, setContainerWidth] = useState(800);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -86,38 +180,16 @@ export function PdfReader({
     };
   }, [productId, reloadKey]);
 
-  const renderPage = useCallback(async () => {
-    if (!pdfDoc || !canvasRef.current || !containerRef.current) return;
-    const pdfPage = await pdfDoc.getPage(page);
-    const baseViewport = pdfPage.getViewport({ scale: 1 });
-    const availableWidth = Math.max(280, containerRef.current.clientWidth - 32);
-    const effectiveScale = fitWidth ? availableWidth / baseViewport.width : scale;
-    const viewport = pdfPage.getViewport({ scale: effectiveScale });
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.floor(viewport.width * dpr);
-    canvas.height = Math.floor(viewport.height * dpr);
-    canvas.style.width = `${Math.floor(viewport.width)}px`;
-    canvas.style.height = `${Math.floor(viewport.height)}px`;
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    await pdfPage.render({ canvas, canvasContext: ctx, viewport }).promise;
-  }, [pdfDoc, page, scale, fitWidth]);
-
   useEffect(() => {
-    void renderPage();
-  }, [renderPage]);
-
-  useEffect(() => {
-    const onResize = () => {
-      if (fitWidth) void renderPage();
+    const measure = () => {
+      if (scrollRef.current) {
+        setContainerWidth(scrollRef.current.clientWidth);
+      }
     };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [fitWidth, renderPage]);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [loading, fullscreen]);
 
   useEffect(() => {
     const onFs = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -134,10 +206,19 @@ export function PdfReader({
     }
   };
 
+  const handleVisiblePage = useCallback((visiblePage: number) => {
+    setPage(visiblePage);
+    setPageInput(String(visiblePage));
+  }, []);
+
   const goToPage = (next: number) => {
     const clamped = Math.max(1, Math.min(numPages || 1, next));
     setPage(clamped);
     setPageInput(String(clamped));
+    const el = scrollRef.current?.querySelector(`[data-page="${clamped}"]`);
+    if (el instanceof HTMLElement) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   if (loading) {
@@ -149,8 +230,14 @@ export function PdfReader({
     );
   }
 
-  if (error) {
-    return <ErrorState title="Não foi possível abrir o e-book" description={error} onRetry={() => setReloadKey((k) => k + 1)} />;
+  if (error || !pdfDoc) {
+    return (
+      <ErrorState
+        title="Não foi possível abrir o e-book"
+        description={error ?? "Erro ao carregar o documento."}
+        onRetry={() => setReloadKey((k) => k + 1)}
+      />
+    );
   }
 
   return (
@@ -222,9 +309,26 @@ export function PdfReader({
         </div>
       </div>
 
-      {/* Canvas area */}
-      <div className="flex max-h-[78vh] justify-center overflow-auto bg-muted/40 p-4">
-        <canvas ref={canvasRef} aria-label={title} className="rounded shadow-md" />
+      {/* Continuous vertical scroll container */}
+      <div
+        ref={scrollRef}
+        aria-label={title}
+        className={fullscreen ? "flex-1 overflow-auto bg-muted/40 p-4" : "max-h-[78vh] overflow-auto bg-muted/40 p-4"}
+      >
+        <div className="mx-auto flex w-fit flex-col items-center gap-5">
+          {Array.from({ length: numPages }, (_, idx) => (
+            <PdfPageCanvas
+              key={idx + 1}
+              pdfDoc={pdfDoc}
+              pageNumber={idx + 1}
+              scale={scale}
+              fitWidth={fitWidth}
+              containerWidth={containerWidth}
+              scrollRoot={scrollRef.current}
+              onVisible={handleVisiblePage}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
