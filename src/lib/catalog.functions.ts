@@ -3,11 +3,24 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { getProductDetail, listProducts, PRODUCT_SUMMARY, toSummary, type ProductSummary } from "./catalog.server";
+import { buildDefaultInstitutionalPages, FOOTER_LEGAL_SLUGS } from "./institutional-pages";
 
 export type { ProductDetail, ProductSummary } from "./catalog.server";
 
 const asRecord = (value: unknown): Record<string, string> =>
   value && typeof value === "object" ? (value as Record<string, string>) : {};
+
+function buildPagesContext(byKey: Map<string, Record<string, string>>) {
+  const contact = byKey.get("contact") ?? {};
+  const legal = byKey.get("legal") ?? {};
+  return buildDefaultInstitutionalPages({
+    companyName: legal["company_name"] ?? "",
+    taxId: legal["tax_id"] ?? "",
+    address: legal["address"] ?? "",
+    supportEmail: contact["support_email"] ?? "",
+    phone: contact["phone"] || contact["whatsapp"] || "",
+  });
+}
 
 export const getSiteSettings = createServerFn({ method: "GET" }).handler(async () => {
   const { supabasePublic } = await import("@/integrations/supabase/client.server");
@@ -16,11 +29,18 @@ export const getSiteSettings = createServerFn({ method: "GET" }).handler(async (
     supabasePublic.from("pages").select("slug,title").order("title"),
   ]);
   const byKey = new Map((settings ?? []).map((s) => [s.key, asRecord(s.value)]));
+  const defaults = buildPagesContext(byKey);
+  const dbPages = new Map((pages ?? []).map((p) => [p.slug, p]));
+  const mergedPages = FOOTER_LEGAL_SLUGS.map((slug) => ({
+    slug,
+    title: dbPages.get(slug)?.title || defaults[slug]?.title || slug,
+  }));
+
   return {
     contact: byKey.get("contact") ?? {},
     legal: byKey.get("legal") ?? {},
     home: byKey.get("home") ?? {},
-    pages: pages ?? [],
+    pages: mergedPages,
   };
 });
 
@@ -105,7 +125,23 @@ export const getPage = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     if (!/^[a-z0-9-]{1,80}$/.test(data.slug)) return null;
     const { supabasePublic: db } = await import("@/integrations/supabase/client.server");
-    const { data: page } = await db.from("pages").select("slug,title,body,updated_at").eq("slug", data.slug).maybeSingle();
+    const [{ data: page }, { data: settings }] = await Promise.all([
+      db.from("pages").select("slug,title,body,updated_at").eq("slug", data.slug).maybeSingle(),
+      db.from("app_settings").select("key,value").in("key", ["contact", "legal"]),
+    ]);
+    const byKey = new Map((settings ?? []).map((s) => [s.key, asRecord(s.value)]));
+    const defaults = buildPagesContext(byKey);
+    const fallback = defaults[data.slug];
+
+    if (page && page.body.trim()) return page;
+    if (fallback) {
+      return {
+        slug: fallback.slug,
+        title: page?.title || fallback.title,
+        body: fallback.body,
+        updated_at: page?.updated_at ?? new Date().toISOString(),
+      };
+    }
     return page;
   });
 

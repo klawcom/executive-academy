@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAuth } from "@/hooks/use-auth";
 import { applyTheme, type AppTheme } from "@/hooks/use-theme";
 import { supabase } from "@/integrations/supabase/client";
-import { studentDashboardQuery, updateStudentProfile } from "@/lib/student.functions";
+import { deleteStudentAccount, studentDashboardQuery, updateStudentProfile } from "@/lib/student.functions";
 
 export const Route = createFileRoute("/_authenticated/conta/perfil")({
   staticData: { sitemap: false },
@@ -37,6 +37,9 @@ function ProfilePage() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [savingPassword, setSavingPassword] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
+  const [deletingAccount, setDeletingAccount] = useState(false);
+  const deleteAccountFn = useServerFn(deleteStudentAccount);
 
   useEffect(() => {
     if (!data?.profile) return;
@@ -218,6 +221,43 @@ function ProfilePage() {
               {savingPassword ? "Alterando..." : "Atualizar senha"}
             </Button>
           </form>
+
+          {/* Excluir minha conta */}
+          <div className="surface-flat space-y-4 border-destructive/30 p-5 lg:col-span-2">
+            <h2 className="text-lg font-bold text-destructive">Excluir minha conta</h2>
+            <p className="text-sm text-muted-foreground">
+              Esta ação remove permanentemente seus dados de acesso e perfil pessoal, mantendo apenas registros financeiros exigidos por lei. Para confirmar, digite <strong>EXCLUIR</strong>.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Input
+                value={deleteConfirm}
+                onChange={(e) => setDeleteConfirm(e.target.value)}
+                placeholder="Digite EXCLUIR"
+                className="max-w-xs"
+                aria-label="Confirmação para excluir conta"
+              />
+              <Button
+                type="button"
+                variant="destructive"
+                disabled={deletingAccount || deleteConfirm.trim().toUpperCase() !== "EXCLUIR"}
+                onClick={async () => {
+                  setDeletingAccount(true);
+                  try {
+                    await deleteAccountFn({ data: { confirm: "EXCLUIR" } });
+                    await signOut();
+                    toast.success("Conta excluída com sucesso.");
+                    navigate({ to: "/" });
+                  } catch (err) {
+                    toast.error(err instanceof Error ? err.message : "Não foi possível excluir a conta.");
+                  } finally {
+                    setDeletingAccount(false);
+                  }
+                }}
+              >
+                {deletingAccount ? "Excluindo..." : "Excluir minha conta"}
+              </Button>
+            </div>
+          </div>
         </div>
       )}
     </StudentLayout>

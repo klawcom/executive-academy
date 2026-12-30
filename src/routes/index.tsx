@@ -29,9 +29,9 @@ export const Route = createFileRoute("/")({
 
 function Section({ title, link, children }: { title: string; link?: ReactNode; children: ReactNode }) {
   return (
-    <section className="py-10">
+    <section className="py-12 sm:py-16">
       <Container>
-        <div className="mb-7 flex flex-col items-center gap-2 text-center">
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
           <h2 className="text-2xl font-extrabold sm:text-3xl">{title}</h2>
           {link}
         </div>

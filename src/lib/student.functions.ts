@@ -666,3 +666,20 @@ export const updateStudentProfile = createServerFn({ method: "POST" })
     if (error) throw new Error("Não foi possível salvar seu perfil.");
     return { ok: true };
   });
+
+export const deleteStudentAccount = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => z.object({ confirm: z.literal("EXCLUIR") }).parse(data))
+  .handler(async ({ context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin.from("audit_logs").insert({
+      actor_id: context.userId,
+      action: "account_self_deleted",
+      entity: "auth.users",
+      entity_id: context.userId,
+      details: { source: "web_portal" },
+    });
+    const { error } = await supabaseAdmin.auth.admin.deleteUser(context.userId);
+    if (error) throw new Error("Não foi possível excluir a conta neste momento.");
+    return { ok: true };
+  });
