@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { PRIMARY_ADMIN_EMAIL } from "@/lib/brand";
+import { returnSearch } from "@/lib/oauth-return-path";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(120, "Nome muito longo."),
@@ -18,6 +19,7 @@ const schema = z.object({
 });
 
 export const Route = createFileRoute("/cadastro")({
+  validateSearch: returnSearch,
   head: () => ({
     meta: [
       { title: "Criar conta — EXECUTIVE ACADEMY" },
@@ -32,6 +34,8 @@ export const Route = createFileRoute("/cadastro")({
 });
 
 function SignUpPage() {
+  const search = Route.useSearch();
+  const back = search.redirect ? { redirect: search.redirect } : {};
   const navigate = useNavigate();
   const { user, loading } = useAuth();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
@@ -40,8 +44,10 @@ function SignUpPage() {
   const [sentTo, setSentTo] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!loading && user) navigate({ to: "/conta", replace: true });
-  }, [loading, user, navigate]);
+    if (loading || !user) return;
+    if (search.redirect) window.location.replace(search.redirect);
+    else navigate({ to: "/conta", replace: true });
+  }, [loading, user, navigate, search.redirect]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -55,7 +61,7 @@ function SignUpPage() {
     const { data, error: signUpError } = await supabase.auth.signUp({
       email: parsed.data.email,
       password: parsed.data.password,
-      options: { emailRedirectTo: window.location.origin, data: { full_name: parsed.data.name } },
+      options: { emailRedirectTo: search.redirect ? new URL(search.redirect, window.location.origin).href : window.location.origin, data: { full_name: parsed.data.name } },
     });
     setBusy(false);
     if (signUpError) return setError(authMessage(signUpError));
@@ -65,7 +71,7 @@ function SignUpPage() {
   if (sentTo) {
     return (
       <AuthCard title="Confirme seu e-mail" description={`Enviamos um link de confirmação para ${sentTo}. Abra o link para ativar sua conta e entrar.`}>
-        <Button asChild variant="outline" className="h-11 w-full"><Link to="/entrar">Ir para a tela de entrada</Link></Button>
+        <Button asChild variant="outline" className="h-11 w-full"><Link to="/entrar" search={back}>Ir para a tela de entrada</Link></Button>
       </AuthCard>
     );
   }
@@ -77,11 +83,11 @@ function SignUpPage() {
       footer={
         <>
           Já tem conta?{" "}
-          <Link to="/entrar" className="font-bold text-foreground underline-offset-4 hover:underline">Entrar</Link>
+          <Link to="/entrar" search={back} className="font-bold text-foreground underline-offset-4 hover:underline">Entrar</Link>
         </>
       }
     >
-      <GoogleButton onError={setError} onSignedIn={() => undefined} />
+      <GoogleButton onError={setError} onSignedIn={() => undefined} returnTo={search.redirect} />
       <div className="flex items-center gap-3 text-sm text-muted-foreground">
         <span className="h-px flex-1 bg-border" /> ou com e-mail <span className="h-px flex-1 bg-border" />
       </div>

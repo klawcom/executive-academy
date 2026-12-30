@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "sdk_version": "3.8.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://dyfiahhjgsgcljimqwwx.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "executive-academy",
+      "version": "0.1.0",
+      "title": "Executive Academy"
+    },
+    "tools": [
+      {
+        "name": "search_catalog",
+        "title": "Pesquisar catálogo",
+        "description": "Lista os cursos, e-books e combos publicados na EXECUTIVE ACADEMY, com preço, com filtros opcionais por texto, tipo e categoria.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "query": {
+              "description": "Texto a procurar no título, na descrição ou nas palavras-chave.",
+              "type": "string",
+              "maxLength": 80
+            },
+            "type": {
+              "description": "Tipo de produto: curso, e-book ou combo.",
+              "type": "string",
+              "enum": [
+                "course",
+                "ebook",
+                "bundle"
+              ]
+            },
+            "category": {
+              "description": "Identificador (slug) da categoria.",
+              "type": "string",
+              "maxLength": 100
+            },
+            "sort": {
+              "description": "Ordenação; o padrão é lançamentos mais recentes.",
+              "type": "string",
+              "enum": [
+                "recentes",
+                "menor-preco",
+                "maior-preco",
+                "destaques"
+              ]
+            },
+            "limit": {
+              "description": "Quantidade máxima de produtos (padrão 30).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_product",
+        "title": "Ver produto",
+        "description": "Mostra os detalhes de um produto publicado: descrição, conteúdo incluído, módulos e aulas do curso, itens do combo e se a pessoa conectada já tem acesso.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Identificador (slug) do produto, como retornado por search_catalog."
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_library",
+        "title": "Meus cursos e e-books",
+        "description": "Lista os cursos e e-books que a pessoa conectada comprou e tem liberados, com a data de liberação.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_orders",
+        "title": "Minhas compras",
+        "description": "Lista os pedidos da pessoa conectada, com situação, valores e itens de cada pedido.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_support_tickets",
+        "title": "Meus atendimentos",
+        "description": "Lista os atendimentos abertos pela pessoa conectada, com assunto e situação.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_notifications",
+        "title": "Minhas notificações",
+        "description": "Lista as notificações mais recentes da pessoa conectada, indicando quais ainda não foram lidas.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

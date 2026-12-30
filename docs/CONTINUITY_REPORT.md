@@ -57,3 +57,12 @@ Plataforma própria de venda e entrega de cursos (YouTube), e-books (PDF no Goog
 
 ## Git
 Branch `main`. Commits feitos pelo agente do Lovable; o envio ao GitHub é feito pela plataforma após cada resposta — confirmar no repositório remoto.
+
+## Integrações de agentes (MCP) — 2026-12-30
+- Servidor MCP em `src/lib/mcp/` (rotas `/mcp` e `/.well-known/*` são geradas pelo plugin em `vite.config.ts`; nunca editar à mão).
+- Acesso protegido por OAuth do Lovable Cloud (já ativado). Tela de autorização: `src/routes/[.]lovable.oauth.consent.tsx`.
+- 6 ferramentas somente leitura: search_catalog, get_product, list_my_library, list_my_orders, list_my_support_tickets, list_my_notifications. Sempre com o cliente do usuário (RLS); nunca service role.
+- `/entrar` e `/cadastro` preservam `redirect` (validado por `src/lib/oauth-return-path.ts`) em senha, cadastro e Google.
+- WebMCP no catálogo (`CatalogView`): read_catalog_results e filter_catalog.
+- Pendente: publicar o app e testar a conexão completa (aprovar e negar) com um assistente real.
+- Teste que já falhava antes: `src/test/app-routing.test.tsx` (import do worker do pdfjs no vitest).

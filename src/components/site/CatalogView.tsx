@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { useWebMCP } from "use-webmcp-tool";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,6 +42,59 @@ export function CatalogView({ title, description, fixedType, search, onSearch }:
     onSearch({ q: term.trim() || undefined });
   };
   const filtered = Boolean(search.q || search.categoria || (!fixedType && search.tipo));
+
+  // Browser assistants can read and filter this list through the same controls a visitor uses.
+  useWebMCP({
+    name: "read_catalog_results",
+    description: "Lê os produtos (cursos, e-books e combos) mostrados agora na lista do catálogo, com preço, e os filtros ativos.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+    execute: async () =>
+      JSON.stringify({
+        filtros: { pesquisa: search.q ?? "", tipo: fixedType ?? search.tipo ?? "todos", categoria: search.categoria ?? "todas", ordem: search.ordem ?? "recentes" },
+        categorias: data.categories.map((c) => ({ slug: c.slug, nome: c.name })),
+        produtos: data.products.map((p) => ({ slug: p.slug, titulo: p.title, tipo: p.type, preco: p.promo_price ?? p.price, moeda: p.currency })),
+      }),
+  });
+  useWebMCP({
+    name: "filter_catalog",
+    description:
+      "Filtra a lista do catálogo na tela por texto, tipo, categoria e ordenação. Informe só o que quer mudar; use read_catalog_results para ver as categorias e o resultado.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        pesquisa: { type: "string", description: "Texto a pesquisar; vazio limpa a pesquisa." },
+        tipo: { type: "string", enum: ["todos", "course", "ebook", "bundle"], description: "Tipo de produto. Indisponível nas páginas de um só tipo." },
+        categoria: { type: "string", description: "Slug da categoria, ou \"todas\"." },
+        ordem: { type: "string", enum: ["recentes", "menor-preco", "maior-preco", "destaques"], description: "Ordenação da lista." },
+      },
+      additionalProperties: false,
+    },
+    execute: async (args: Record<string, unknown>) => {
+      const patch: Record<string, string | undefined> = {};
+      for (const key of ["pesquisa", "tipo", "categoria", "ordem"]) {
+        if (args[key] !== undefined && typeof args[key] !== "string") throw new Error(`"${key}" precisa ser um texto.`);
+      }
+      const { pesquisa, tipo, categoria, ordem } = args as Record<string, string | undefined>;
+      if (pesquisa !== undefined) patch["q"] = pesquisa.trim() || undefined;
+      if (tipo !== undefined) {
+        if (fixedType) throw new Error("Esta página mostra um único tipo de produto; o tipo não pode ser alterado aqui.");
+        if (!TYPES.some((t) => t.value === tipo)) throw new Error("Tipo inválido.");
+        patch["tipo"] = tipo === "todos" ? undefined : tipo;
+      }
+      if (categoria !== undefined) {
+        if (categoria !== "todas" && !data.categories.some((c) => c.slug === categoria)) throw new Error("Categoria não encontrada nesta página.");
+        patch["categoria"] = categoria === "todas" ? undefined : categoria;
+      }
+      if (ordem !== undefined) {
+        if (!SORT_OPTIONS.some((o) => o.value === ordem)) throw new Error("Ordenação inválida.");
+        patch["ordem"] = ordem === "recentes" ? undefined : ordem;
+      }
+      if (Object.keys(patch).length === 0) throw new Error("Informe ao menos um filtro para alterar.");
+      onSearch(patch);
+      return "Filtros aplicados. Use read_catalog_results para ver a lista atualizada.";
+    },
+  });
 
   return (
     <Container className="py-10">

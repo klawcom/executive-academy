@@ -3,12 +3,13 @@ import { useState } from "react";
 import { lovable } from "@/integrations/lovable";
 
 /** Google's branded sign-in button (light and dark themes from Google's guidelines). */
-export function GoogleButton({ onError, onSignedIn }: { onError: (message: string) => void; onSignedIn: () => void }) {
+/** `returnTo` is a validated same-site path to come back to after Google, such as a pending connection request. */
+export function GoogleButton({ onError, onSignedIn, returnTo }: { onError: (message: string) => void; onSignedIn: () => void; returnTo?: string | undefined }) {
   const [busy, setBusy] = useState(false);
   const signIn = async () => {
     setBusy(true);
     const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+      redirect_uri: returnTo ? new URL(returnTo, window.location.origin).href : window.location.origin,
       extraParams: { prompt: "select_account" },
     });
     if (result.redirected) return;
