@@ -74,7 +74,9 @@ export const Route = createFileRoute("/api/ebooks/$productId")({
             const errBody = await driveRes.text().catch(() => "");
             console.error(`[ebooks] Drive error ${driveRes.status} for ${asset.google_drive_file_id}:`, errBody.slice(0, 300));
             return Response.json(
-              { error: `Não foi possível carregar o PDF no Google Drive (HTTP ${driveRes.status}). Verifique se o conector Google Drive está ativo para a conta dona do arquivo.` },
+              {
+                error: `Não foi possível carregar o PDF no Google Drive (HTTP ${driveRes.status}): ${errBody.slice(0, 180) || "verifique o conector Google Drive."}`,
+              },
               { status: driveRes.status === 404 ? 404 : 502 },
             );
           }
