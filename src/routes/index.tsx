@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Search } from "lucide-react";
+import { useState, type FormEvent, type ReactNode } from "react";
 
 import { Seal } from "@/components/brand/Seal";
 import { ProductGrid } from "@/components/site/ProductCard";
@@ -8,6 +9,7 @@ import { Container, SiteLayout } from "@/components/site/SiteLayout";
 import { EmptyState } from "@/components/site/States";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { BRAND } from "@/lib/brand";
 import { homeQuery, siteSettingsQuery, type ProductSummary } from "@/lib/catalog.functions";
 
@@ -57,6 +59,37 @@ function Shelf({ title, products, to, cta }: { title: string; products: ProductS
   );
 }
 
+function HomeSearchBar() {
+  const navigate = useNavigate();
+  const [term, setTerm] = useState("");
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const q = term.trim();
+    navigate({ to: "/catalogo", search: q ? { q } : {} });
+  };
+  return (
+    <section className="pt-6 pb-2">
+      <Container>
+        <form onSubmit={submit} role="search" className="mx-auto flex w-full max-w-3xl items-center gap-2">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
+            <Input
+              value={term}
+              onChange={(e) => setTerm(e.target.value)}
+              placeholder="Buscar cursos e e-books..."
+              aria-label="Buscar cursos e e-books"
+              className="h-14 rounded-full border-brand/30 bg-card/80 pl-13 pr-5 text-base shadow-sm focus-visible:border-brand"
+            />
+          </div>
+          <Button type="submit" className="h-14 shrink-0 rounded-full px-7 text-sm font-bold">
+            Buscar
+          </Button>
+        </form>
+      </Container>
+    </section>
+  );
+}
+
 function Index() {
   const { data } = useSuspenseQuery(homeQuery);
   const { data: settings } = useSuspenseQuery(siteSettingsQuery);
@@ -67,54 +100,54 @@ function Index() {
 
   return (
     <SiteLayout>
-      <section className="pt-10 sm:pt-16">
+      <section className="pt-6 sm:pt-8">
         <Container>
-          <div className="surface relative flex flex-col items-center overflow-hidden px-6 py-12 text-center sm:px-10 sm:py-16">
+          <div className="surface relative overflow-hidden px-5 py-5 sm:px-8 sm:py-6">
             {hero?.image_url ? (
               <img src={hero.image_url} alt="" aria-hidden fetchPriority="high" className="absolute inset-0 size-full object-cover opacity-20" />
             ) : null}
             {/* Subtle golden circuit lines matching the official seal aesthetic */}
             <svg
               aria-hidden
-              viewBox="0 0 1200 400"
+              viewBox="0 0 1200 220"
               fill="none"
               className="pointer-events-none absolute inset-0 size-full opacity-25"
               preserveAspectRatio="xMidYMid slice"
             >
-              <path d="M0 90 H140 L185 135 H260" stroke="var(--color-brand)" strokeWidth="1.5" />
-              <circle cx="265" cy="135" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
-              <path d="M0 240 H110 L150 280 H220" stroke="var(--color-brand)" strokeWidth="1.5" />
-              <circle cx="225" cy="280" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
-              <path d="M1200 90 H1060 L1015 135 H940" stroke="var(--color-brand)" strokeWidth="1.5" />
-              <circle cx="935" cy="135" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
-              <path d="M1200 240 H1090 L1050 280 H980" stroke="var(--color-brand)" strokeWidth="1.5" />
-              <circle cx="975" cy="280" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <path d="M0 50 H140 L185 95 H260" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <circle cx="265" cy="95" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <path d="M1200 50 H1060 L1015 95 H940" stroke="var(--color-brand)" strokeWidth="1.5" />
+              <circle cx="935" cy="95" r="4" stroke="var(--color-brand)" strokeWidth="1.5" />
             </svg>
 
-            <div className="relative flex max-w-2xl flex-col items-center space-y-5">
-              <Seal className="size-24 drop-shadow-[0_10px_28px_rgba(226,180,62,0.35)] sm:size-28" />
-              <p className="eyebrow">{BRAND.tagline}</p>
-              <h1 className="text-3xl font-extrabold uppercase leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
-                <span className="text-gold-gradient">{hero?.title || home["hero_title"] || BRAND.slogan}</span>
-              </h1>
-              {hero?.subtitle || home["hero_subtitle"] ? (
-                <p className="max-w-xl text-base text-muted-foreground">{hero?.subtitle || home["hero_subtitle"]}</p>
-              ) : (
-                <p className="max-w-xl text-base text-muted-foreground">
-                  Mais fácil, mais prático e com acesso vitalício na plataforma.
-                </p>
-              )}
-              <div className="flex flex-wrap justify-center gap-3 pt-1">
+            <div className="relative flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:gap-6 md:text-left">
+              <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-5">
+                <Seal className="size-16 shrink-0 drop-shadow-[0_8px_22px_rgba(226,180,62,0.35)] sm:size-20" />
+                <div className="space-y-1">
+                  <p className="eyebrow">{BRAND.tagline}</p>
+                  <h1 className="text-2xl font-extrabold uppercase leading-tight tracking-tight sm:text-3xl">
+                    <span className="text-gold-gradient">{hero?.title || home["hero_title"] || BRAND.slogan}</span>
+                  </h1>
+                  {hero?.subtitle || home["hero_subtitle"] ? (
+                    <p className="max-w-xl text-sm text-muted-foreground">{hero?.subtitle || home["hero_subtitle"]}</p>
+                  ) : (
+                    <p className="max-w-xl text-sm text-muted-foreground">
+                      Mais fácil, mais prático e com acesso vitalício na plataforma.
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="flex shrink-0 flex-wrap justify-center gap-2.5 md:justify-end">
                 {hero?.cta_label && hero.cta_url ? (
-                  <Button asChild size="lg">
+                  <Button asChild>
                     <a href={hero.cta_url}>{hero.cta_label}</a>
                   </Button>
                 ) : (
-                  <Button asChild size="lg">
+                  <Button asChild>
                     <Link to="/cursos">Ver cursos</Link>
                   </Button>
                 )}
-                <Button asChild size="lg" variant="outline">
+                <Button asChild variant="outline">
                   <Link to="/ebooks">Ver e-books</Link>
                 </Button>
               </div>
@@ -122,6 +155,8 @@ function Index() {
           </div>
         </Container>
       </section>
+
+      <HomeSearchBar />
 
       {!hasProducts ? (
         <Section title="Catálogo">

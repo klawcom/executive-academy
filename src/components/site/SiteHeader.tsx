@@ -57,7 +57,7 @@ function AccountControl() {
   if (loading) return <Skeleton className="h-10 w-24 rounded-md" />;
   if (!user) {
     return (
-      <Button asChild>
+      <Button asChild className="size-12 rounded-full p-0 text-xs font-bold">
         <Link to="/entrar">Entrar</Link>
       </Button>
     );
@@ -155,10 +155,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto hidden w-64 xl:block">
-          <SearchBox />
-        </div>
-        <div className="ml-auto flex items-center gap-1 xl:ml-2">
+        <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
           <Button asChild variant="ghost" size="icon" className="relative">
             <Link to="/carrinho" aria-label={`Carrinho, ${count} ${count === 1 ? "item" : "itens"}`}>
