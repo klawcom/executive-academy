@@ -12,13 +12,7 @@ export interface DefaultPageData {
   body: string;
 }
 
-export function buildDefaultInstitutionalPages(ctx: InstitutionalContext): Record<string, DefaultPageData> {
-  const company = ctx.companyName || "[PREENCHER: Nome ou Razão Social]";
-  const taxId = ctx.taxId || "[PREENCHER: CNPJ ou CPF]";
-  const address = ctx.address || "[PREENCHER: Endereço completo]";
-  const email = ctx.supportEmail || "[PREENCHER: E-mail de atendimento]";
-  const phone = ctx.phone || "[PREENCHER: Telefone/WhatsApp]";
-
+export function buildDefaultInstitutionalPages(_ctx: InstitutionalContext): Record<string, DefaultPageData> {
   return {
     sobre: {
       slug: "sobre",
@@ -29,10 +23,8 @@ export function buildDefaultInstitutionalPages(ctx: InstitutionalContext): Recor
       slug: "politica-de-privacidade",
       title: "Política de Privacidade (LGPD)",
       body: `1. CONTROLADOR DOS DADOS
-Controlador: ${company}
-Documento (CNPJ/CPF): ${taxId}
-Endereço: ${address}
-E-mail de contato e encarregado (DPO): ${email}
+Controlador: EXECUTIVE ACADEMY.
+Canal de atendimento ao titular: Área do Aluno → Suporte na plataforma.
 
 2. DADOS COLETADOS
 Coletamos apenas os dados necessários para operar a plataforma EXECUTIVE ACADEMY:
@@ -65,13 +57,13 @@ Adotamos comunicação criptografada (HTTPS), controle de acesso em nível de li
 
 7. SEUS DIREITOS (ART. 18 DA LGPD)
 Você pode solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos dados, correção de dados incompletos ou desatualizados, anonimização, bloqueio ou eliminação de dados desnecessários, portabilidade, informação sobre compartilhamento e revogação de consentimento.
-Para excluir sua conta diretamente, acesse "Meu Perfil" na área do aluno (opção "Excluir minha conta") ou entre em contato pelo atendimento interno ou pelo e-mail ${email}.`,
+Para excluir sua conta diretamente, acesse "Meu Perfil" na área do aluno (opção "Excluir minha conta") ou abra um chamado na Área do Aluno → Suporte.`,
     },
     "termos-de-uso": {
       slug: "termos-de-uso",
       title: "Termos de Uso",
       body: `1. OBJETO
-Estes Termos de Uso regulam o acesso e a utilização da plataforma EXECUTIVE ACADEMY (${company}, CNPJ/CPF: ${taxId}), destinada à venda e entrega digital de cursos em vídeo, e-books em PDF e combos educacionais.
+Estes Termos de Uso regulam o acesso e a utilização da plataforma EXECUTIVE ACADEMY, destinada à venda e entrega digital de cursos em vídeo, e-books em PDF e combos educacionais.
 
 2. LICENÇA DE USO PESSOAL E INTRANSFERÍVEL
 Ao adquirir qualquer produto na plataforma, o aluno recebe uma licença de uso pessoal, individual, não exclusiva e intransferível para fins de estudo próprio, com acesso vitalício aos conteúdos adquiridos e suas atualizações na plataforma enquanto o serviço estiver disponível.
@@ -96,9 +88,7 @@ O aluno é responsável pela veracidade dos dados informados e pela guarda de su
 Conforme o artigo 49 do Código de Defesa do Consumidor (Lei nº 8.078/1990), o cliente tem o direito de desistir da compra no prazo de até 7 (sete) dias corridos, contados a partir da confirmação da compra e disponibilização do acesso, com restituição integral dos valores pagos pelo respectivo item.
 
 2. COMO SOLICITAR O REEMBOLSO
-Para solicitar o reembolso dentro do prazo legal:
-- Acesse a área do aluno em "Suporte" e abra um chamado na categoria "Reembolso" informando o número do pedido; ou
-- Envie sua solicitação para ${email} informando o e-mail de cadastro e o número do pedido.
+Para solicitar o reembolso dentro do prazo legal, acesse a área do aluno em "Suporte" e abra um chamado na categoria "Reembolso" informando o número do pedido.
 
 3. PROCESSAMENTO E REVOGAÇÃO DE ACESSO
 Após a análise e confirmação do reembolso:
@@ -108,16 +98,7 @@ Após a análise e confirmação do reembolso:
     contato: {
       slug: "contato",
       title: "Contato",
-      body: `Canais oficiais de atendimento da EXECUTIVE ACADEMY:
-
-- Atendimento interno (para alunos cadastrados): acesse "Minha Conta" → "Suporte" na plataforma.
-- E-mail de atendimento: ${email}
-- Telefone / WhatsApp: ${phone}
-
-Dados da empresa:
-- Nome / Razão Social: ${company}
-- CNPJ / CPF: ${taxId}
-- Endereço: ${address}`,
+      body: `O atendimento da EXECUTIVE ACADEMY é realizado diretamente pelo painel do aluno: acesse "Minha Conta" → "Suporte" na plataforma para abrir e acompanhar solicitações.`,
     },
     "exclusao-de-conta": {
       slug: "exclusao-de-conta",
@@ -127,7 +108,7 @@ Dados da empresa:
 1. No site: acesse "Minha Conta" → "Meu Perfil" e utilize a opção "Excluir minha conta".
 2. No aplicativo móvel: acesse a aba "Perfil" → "Excluir minha conta".
 
-Caso tenha qualquer dificuldade para acessar sua conta, solicite a exclusão pelo e-mail ${email}. Os dados de autenticação e perfil pessoal são removidos, mantendo apenas registros financeiros exigidos por lei.`,
+Os dados de autenticação e perfil pessoal são removidos, mantendo apenas registros financeiros exigidos por lei.`,
     },
   };
 }
