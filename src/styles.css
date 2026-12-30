@@ -221,10 +221,7 @@
   border-radius: var(--radius-lg);
 }
 
-:root:not(.dark) .surface,
-:root:not(.dark) .surface-flat {
-  backdrop-filter: blur(var(--surface-blur)) saturate(160%);
-}
+/* Solid/crisp surface without per-card backdrop-filter to prevent GPU compositor flicker. */
 
 @utility eyebrow {
   font-size: 0.6875rem;

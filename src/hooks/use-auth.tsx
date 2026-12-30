@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { supabase } from "@/integrations/supabase/client";
 import { syncAccess } from "@/lib/access.functions";
 
-import { applyTheme } from "./use-theme";
+import { applyTheme, THEME_STORAGE_KEY } from "./use-theme";
 
 interface AuthState {
   session: Session | null;
@@ -35,7 +35,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const result = await sync();
         setAccess({ isAdmin: result.isAdmin, isBlocked: result.isBlocked, fullName: result.fullName });
-        if (applySavedTheme) applyTheme(result.theme);
+        if (applySavedTheme) {
+          let hasLocalTheme = false;
+          try {
+            hasLocalTheme = Boolean(localStorage.getItem(THEME_STORAGE_KEY));
+          } catch {
+            hasLocalTheme = false;
+          }
+          if (!hasLocalTheme) applyTheme(result.theme);
+        }
       } catch {
         setAccess({ isAdmin: false, isBlocked: false, fullName: "" });
       }

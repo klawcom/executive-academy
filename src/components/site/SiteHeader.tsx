@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
 import { useCart } from "@/hooks/use-cart";
 
@@ -54,7 +53,7 @@ function SearchBox({ onDone }: { onDone?: () => void }) {
 function AccountControl() {
   const { user, loading, isAdmin, fullName, signOut } = useAuth();
   const navigate = useNavigate();
-  if (loading) return <Skeleton className="h-10 w-24 rounded-md" />;
+  if (loading) return <div className="size-12 rounded-full bg-muted/40" aria-hidden />;
   if (!user) {
     return (
       <Button asChild className="size-12 rounded-full p-0 text-xs font-bold">
@@ -103,7 +102,7 @@ export function SiteHeader() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
