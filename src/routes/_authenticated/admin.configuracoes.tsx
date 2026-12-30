@@ -15,6 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { adminSettingsQuery, updateAdminSettings } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/configuracoes")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Configurações Admin — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: AdminSettingsPage,
 });

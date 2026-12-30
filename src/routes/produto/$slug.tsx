@@ -16,6 +16,7 @@ import { productQuery } from "@/lib/catalog.functions";
 import { PRODUCT_TYPE_LABEL } from "@/lib/format";
 
 export const Route = createFileRoute("/produto/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     const detail = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!detail) throw notFound();

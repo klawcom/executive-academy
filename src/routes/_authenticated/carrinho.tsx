@@ -15,6 +15,7 @@ import { applyCartCoupon, cartDetailsQuery } from "@/lib/checkout.functions";
 import { formatMoney, PRODUCT_TYPE_LABEL } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/carrinho")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Carrinho — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: CartPage,
 });

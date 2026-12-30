@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/site/States";
 import { pageQuery } from "@/lib/catalog.functions";
 
 export const Route = createFileRoute("/sobre")({
+  staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(pageQuery("sobre")),
   head: () => ({
     meta: [

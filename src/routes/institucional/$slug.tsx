@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { pageQuery } from "@/lib/catalog.functions";
 
 export const Route = createFileRoute("/institucional/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     const page = await context.queryClient.ensureQueryData(pageQuery(params.slug));
     if (!page) throw notFound();

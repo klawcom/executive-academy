@@ -25,6 +25,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/conta/suporte")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Suporte — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: SupportPage,
 });

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 // Serves catalog images (covers, galleries, banners) from the private "product-media" bucket.
 // Everything in that bucket is public marketing imagery; nothing private is ever stored there.
 export const Route = createFileRoute("/api/public/media/$")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async ({ params }) => {

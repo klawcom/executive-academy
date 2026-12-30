@@ -14,6 +14,7 @@ interface ResendWebhookPayload {
  * Resend delivery webhook: only marks an email as `delivered` after provider confirmation.
  */
 export const Route = createFileRoute("/api/public/resend/webhook")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

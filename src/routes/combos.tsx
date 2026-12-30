@@ -10,6 +10,7 @@ const DESCRIPTION = "Combos que reúnem cursos e e-books da EXECUTIVE ACADEMY em
 const FIXED_TYPE: string | undefined = "bundle";
 
 export const Route = createFileRoute("/combos")({
+  staticData: { sitemap: true },
   validateSearch: catalogSearchSchema,
   loaderDeps: ({ search }) => mergeCatalogSearch(search, {}),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(catalogQuery(catalogFilters(deps, FIXED_TYPE))),

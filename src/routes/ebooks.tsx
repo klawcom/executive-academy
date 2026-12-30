@@ -10,6 +10,7 @@ const DESCRIPTION = "E-books digitais de capacitação executiva para ler na pla
 const FIXED_TYPE: string | undefined = "ebook";
 
 export const Route = createFileRoute("/ebooks")({
+  staticData: { sitemap: true },
   validateSearch: catalogSearchSchema,
   loaderDeps: ({ search }) => mergeCatalogSearch(search, {}),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(catalogQuery(catalogFilters(deps, FIXED_TYPE))),

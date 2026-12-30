@@ -10,6 +10,7 @@ const DESCRIPTION = "Todos os cursos, e-books e combos da EXECUTIVE ACADEMY, com
 const FIXED_TYPE: string | undefined = undefined;
 
 export const Route = createFileRoute("/catalogo")({
+  staticData: { sitemap: true },
   validateSearch: catalogSearchSchema,
   loaderDeps: ({ search }) => mergeCatalogSearch(search, {}),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(catalogQuery(catalogFilters(deps, FIXED_TYPE))),

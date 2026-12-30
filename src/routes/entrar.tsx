@@ -12,6 +12,7 @@ import { PRIMARY_ADMIN_EMAIL } from "@/lib/brand";
 import { returnSearch } from "@/lib/oauth-return-path";
 
 export const Route = createFileRoute("/entrar")({
+  staticData: { sitemap: false },
   validateSearch: returnSearch,
   head: () => ({
     meta: [

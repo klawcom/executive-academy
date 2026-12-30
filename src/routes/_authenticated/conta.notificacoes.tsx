@@ -13,6 +13,7 @@ import { markAllNotificationsRead, markNotificationRead, notificationsQuery } fr
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/conta/notificacoes")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Notificações — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: NotificationsPage,
 });

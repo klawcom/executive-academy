@@ -14,6 +14,7 @@ import { downloadCsv } from "@/lib/csv";
 import { formatDate, formatMoney, ORDER_STATUS_LABEL } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/pedidos")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Pedidos e Pagamentos Admin — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: AdminOrdersPage,
 });

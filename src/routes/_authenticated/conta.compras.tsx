@@ -9,6 +9,7 @@ import { formatDate, formatMoney, ORDER_STATUS_LABEL, PRODUCT_TYPE_LABEL } from 
 import { myOrdersQuery } from "@/lib/student.functions";
 
 export const Route = createFileRoute("/_authenticated/conta/compras")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Minhas Compras — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: MyOrdersPage,
 });

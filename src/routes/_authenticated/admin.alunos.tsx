@@ -23,6 +23,7 @@ import { formatDate, formatMoney, ORDER_STATUS_LABEL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/alunos")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Alunos Admin — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: AdminStudentsPage,
 });

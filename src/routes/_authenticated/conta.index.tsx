@@ -11,6 +11,7 @@ import { formatDate, formatMoney, ORDER_STATUS_LABEL } from "@/lib/format";
 import { studentDashboardQuery } from "@/lib/student.functions";
 
 export const Route = createFileRoute("/_authenticated/conta/")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Minha conta — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: StudentDashboardPage,
 });

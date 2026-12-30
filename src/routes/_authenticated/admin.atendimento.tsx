@@ -23,6 +23,7 @@ import { SUPPORT_STATUS_LABEL } from "@/lib/student.functions";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/atendimento")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Atendimento Admin — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: AdminSupportPage,
 });

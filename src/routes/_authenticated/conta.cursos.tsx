@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { myCoursesQuery } from "@/lib/student.functions";
 
 export const Route = createFileRoute("/_authenticated/conta/cursos")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Meus Cursos — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: MyCoursesPage,
 });

@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { adminCategoriesQuery, deleteAdminCategory, upsertAdminCategory } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/categorias")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Categorias Admin — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: AdminCategoriesPage,
 });

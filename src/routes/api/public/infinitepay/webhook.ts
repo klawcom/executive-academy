@@ -25,6 +25,7 @@ interface InfinitePayWebhookBody {
  * and confirms payment status via `POST /payment_check` before unlocking access.
  */
 export const Route = createFileRoute("/api/public/infinitepay/webhook")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {
