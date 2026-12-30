@@ -32,6 +32,13 @@
     ],
     "android": {
       "package": "app.pe19bcb125012461ca08821b28a03d95b"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
     }
   }
 }
