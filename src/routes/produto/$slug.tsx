@@ -212,6 +212,22 @@ function ProductPage() {
               </ul>
             </div>
 
+            <div className="surface-flat space-y-2 p-5">
+              <p className="eyebrow">Resumo</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {product.short_description.trim() ||
+                  product.description.trim().split("\n")[0] ||
+                  (product.type === "ebook"
+                    ? "Material digital em PDF para leitura integrada na plataforma ou download, com acesso vitalício na sua biblioteca."
+                    : product.type === "bundle"
+                      ? "Combo com acesso vitalício a todos os conteúdos incluídos diretamente na sua conta."
+                      : "Curso em vídeo com acesso vitalício na plataforma, organizado em módulos e aulas para estudar no seu ritmo.")}
+              </p>
+              {product.included_content.trim() ? (
+                <p className="pt-1 text-xs font-medium text-foreground/80">{product.included_content}</p>
+              ) : null}
+            </div>
+
             {product.type === "ebook" && (product.author || product.page_count) ? (
               <dl className="surface-flat grid grid-cols-3 gap-4 p-5 text-sm">
                 {product.author ? <div><dt className="text-muted-foreground">Autor</dt><dd className="font-bold">{product.author}</dd></div> : null}
