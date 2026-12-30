@@ -22,14 +22,39 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCarrinhoRouteImport } from './routes/_authenticated/carrinho'
+import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
 import { Route as InstitucionalSlugRouteImport } from './routes/institucional/$slug'
 import { Route as ProdutoSlugRouteImport } from './routes/produto/$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminAlunosRouteImport } from './routes/_authenticated/admin.alunos'
+import { Route as AuthenticatedAdminAtendimentoRouteImport } from './routes/_authenticated/admin.atendimento'
+import { Route as AuthenticatedAdminCategoriasRouteImport } from './routes/_authenticated/admin.categorias'
+import { Route as AuthenticatedAdminConfiguracoesRouteImport } from './routes/_authenticated/admin.configuracoes'
+import { Route as AuthenticatedAdminConteudoRouteImport } from './routes/_authenticated/admin.conteudo'
+import { Route as AuthenticatedAdminCuponsRouteImport } from './routes/_authenticated/admin.cupons'
+import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
+import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authenticated/admin.produtos'
 import { Route as AuthenticatedContaIndexRouteImport } from './routes/_authenticated/conta.index'
 import { Route as AuthenticatedContaBibliotecaRouteImport } from './routes/_authenticated/conta.biblioteca'
+import { Route as AuthenticatedContaComprasRouteImport } from './routes/_authenticated/conta.compras'
 import { Route as AuthenticatedContaCursosRouteImport } from './routes/_authenticated/conta.cursos'
+import { Route as AuthenticatedContaFavoritosRouteImport } from './routes/_authenticated/conta.favoritos'
+import { Route as AuthenticatedContaNotificacoesRouteImport } from './routes/_authenticated/conta.notificacoes'
+import { Route as AuthenticatedContaPerfilRouteImport } from './routes/_authenticated/conta.perfil'
 import { Route as AuthenticatedContaSuporteRouteImport } from './routes/_authenticated/conta.suporte'
+import { Route as AuthenticatedPedidoIdRouteImport } from './routes/_authenticated/pedido.$id'
+import { Route as ApiEbooksProductIdRouteImport } from './routes/api/ebooks/$productId'
+import { Route as ApiPublicCatalogRouteImport } from './routes/api/public/catalog'
+import { Route as ApiPublicMobileAccountRouteImport } from './routes/api/public/mobile-account'
+import { Route as ApiPublicMobileContentsRouteImport } from './routes/api/public/mobile-contents'
+import { Route as ApiPublicMobileSupportRouteImport } from './routes/api/public/mobile-support'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as AuthenticatedContaCursoProductIdRouteImport } from './routes/_authenticated/conta.curso.$productId'
+import { Route as AuthenticatedContaEbookProductIdRouteImport } from './routes/_authenticated/conta.ebook.$productId'
+import { Route as ApiPublicInfinitepayWebhookRouteImport } from './routes/api/public/infinitepay/webhook'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
+import { Route as ApiPublicMobileCourseIdRouteImport } from './routes/api/public/mobile-course.$id'
+import { Route as ApiPublicResendWebhookRouteImport } from './routes/api/public/resend/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -95,6 +120,11 @@ const AuthenticatedCarrinhoRoute = AuthenticatedCarrinhoRouteImport.update({
   path: '/carrinho',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCheckoutRoute = AuthenticatedCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const InstitucionalSlugRoute = InstitucionalSlugRouteImport.update({
   id: '/institucional/$slug',
   path: '/institucional/$slug',
@@ -105,6 +135,59 @@ const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
   path: '/produto/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminAlunosRoute =
+  AuthenticatedAdminAlunosRouteImport.update({
+    id: '/alunos',
+    path: '/alunos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAtendimentoRoute =
+  AuthenticatedAdminAtendimentoRouteImport.update({
+    id: '/atendimento',
+    path: '/atendimento',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCategoriasRoute =
+  AuthenticatedAdminCategoriasRouteImport.update({
+    id: '/categorias',
+    path: '/categorias',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminConfiguracoesRoute =
+  AuthenticatedAdminConfiguracoesRouteImport.update({
+    id: '/configuracoes',
+    path: '/configuracoes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminConteudoRoute =
+  AuthenticatedAdminConteudoRouteImport.update({
+    id: '/conteudo',
+    path: '/conteudo',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCuponsRoute =
+  AuthenticatedAdminCuponsRouteImport.update({
+    id: '/cupons',
+    path: '/cupons',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPedidosRoute =
+  AuthenticatedAdminPedidosRouteImport.update({
+    id: '/pedidos',
+    path: '/pedidos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProdutosRoute =
+  AuthenticatedAdminProdutosRouteImport.update({
+    id: '/produtos',
+    path: '/produtos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedContaIndexRoute = AuthenticatedContaIndexRouteImport.update({
   id: '/conta/',
   path: '/conta/',
@@ -116,10 +199,34 @@ const AuthenticatedContaBibliotecaRoute =
     path: '/conta/biblioteca',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedContaComprasRoute =
+  AuthenticatedContaComprasRouteImport.update({
+    id: '/conta/compras',
+    path: '/conta/compras',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedContaCursosRoute =
   AuthenticatedContaCursosRouteImport.update({
     id: '/conta/cursos',
     path: '/conta/cursos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedContaFavoritosRoute =
+  AuthenticatedContaFavoritosRouteImport.update({
+    id: '/conta/favoritos',
+    path: '/conta/favoritos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedContaNotificacoesRoute =
+  AuthenticatedContaNotificacoesRouteImport.update({
+    id: '/conta/notificacoes',
+    path: '/conta/notificacoes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedContaPerfilRoute =
+  AuthenticatedContaPerfilRouteImport.update({
+    id: '/conta/perfil',
+    path: '/conta/perfil',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedContaSuporteRoute =
@@ -128,14 +235,72 @@ const AuthenticatedContaSuporteRoute =
     path: '/conta/suporte',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPedidoIdRoute = AuthenticatedPedidoIdRouteImport.update({
+  id: '/pedido/$id',
+  path: '/pedido/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiEbooksProductIdRoute = ApiEbooksProductIdRouteImport.update({
+  id: '/api/ebooks/$productId',
+  path: '/api/ebooks/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCatalogRoute = ApiPublicCatalogRouteImport.update({
+  id: '/api/public/catalog',
+  path: '/api/public/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMobileAccountRoute = ApiPublicMobileAccountRouteImport.update({
+  id: '/api/public/mobile-account',
+  path: '/api/public/mobile-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMobileContentsRoute = ApiPublicMobileContentsRouteImport.update({
+  id: '/api/public/mobile-contents',
+  path: '/api/public/mobile-contents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMobileSupportRoute = ApiPublicMobileSupportRouteImport.update({
+  id: '/api/public/mobile-support',
+  path: '/api/public/mobile-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedContaCursoProductIdRoute =
+  AuthenticatedContaCursoProductIdRouteImport.update({
+    id: '/conta/curso/$productId',
+    path: '/conta/curso/$productId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedContaEbookProductIdRoute =
+  AuthenticatedContaEbookProductIdRouteImport.update({
+    id: '/conta/ebook/$productId',
+    path: '/conta/ebook/$productId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicInfinitepayWebhookRoute =
+  ApiPublicInfinitepayWebhookRouteImport.update({
+    id: '/api/public/infinitepay/webhook',
+    path: '/api/public/infinitepay/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
   id: '/api/public/media/$',
   path: '/api/public/media/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMobileCourseIdRoute = ApiPublicMobileCourseIdRouteImport.update({
+  id: '/api/public/mobile-course/$id',
+  path: '/api/public/mobile-course/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicResendWebhookRoute = ApiPublicResendWebhookRouteImport.update({
+  id: '/api/public/resend/webhook',
+  path: '/api/public/resend/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -150,16 +315,41 @@ export interface FileRoutesByFullPath {
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
-  '/admin': typeof AuthenticatedAdminRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/carrinho': typeof AuthenticatedCarrinhoRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/admin/alunos': typeof AuthenticatedAdminAlunosRoute
+  '/admin/atendimento': typeof AuthenticatedAdminAtendimentoRoute
+  '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/admin/cupons': typeof AuthenticatedAdminCuponsRoute
+  '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/conta/biblioteca': typeof AuthenticatedContaBibliotecaRoute
+  '/conta/compras': typeof AuthenticatedContaComprasRoute
   '/conta/cursos': typeof AuthenticatedContaCursosRoute
+  '/conta/favoritos': typeof AuthenticatedContaFavoritosRoute
+  '/conta/notificacoes': typeof AuthenticatedContaNotificacoesRoute
+  '/conta/perfil': typeof AuthenticatedContaPerfilRoute
   '/conta/suporte': typeof AuthenticatedContaSuporteRoute
+  '/pedido/$id': typeof AuthenticatedPedidoIdRoute
+  '/api/ebooks/$productId': typeof ApiEbooksProductIdRoute
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
+  '/api/public/mobile-account': typeof ApiPublicMobileAccountRoute
+  '/api/public/mobile-contents': typeof ApiPublicMobileContentsRoute
+  '/api/public/mobile-support': typeof ApiPublicMobileSupportRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/conta/': typeof AuthenticatedContaIndexRoute
+  '/conta/curso/$productId': typeof AuthenticatedContaCursoProductIdRoute
+  '/conta/ebook/$productId': typeof AuthenticatedContaEbookProductIdRoute
+  '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
+  '/api/public/mobile-course/$id': typeof ApiPublicMobileCourseIdRoute
+  '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -172,16 +362,40 @@ export interface FileRoutesByTo {
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
-  '/admin': typeof AuthenticatedAdminRoute
   '/carrinho': typeof AuthenticatedCarrinhoRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/admin/alunos': typeof AuthenticatedAdminAlunosRoute
+  '/admin/atendimento': typeof AuthenticatedAdminAtendimentoRoute
+  '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/admin/cupons': typeof AuthenticatedAdminCuponsRoute
+  '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/conta/biblioteca': typeof AuthenticatedContaBibliotecaRoute
+  '/conta/compras': typeof AuthenticatedContaComprasRoute
   '/conta/cursos': typeof AuthenticatedContaCursosRoute
+  '/conta/favoritos': typeof AuthenticatedContaFavoritosRoute
+  '/conta/notificacoes': typeof AuthenticatedContaNotificacoesRoute
+  '/conta/perfil': typeof AuthenticatedContaPerfilRoute
   '/conta/suporte': typeof AuthenticatedContaSuporteRoute
+  '/pedido/$id': typeof AuthenticatedPedidoIdRoute
+  '/api/ebooks/$productId': typeof ApiEbooksProductIdRoute
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
+  '/api/public/mobile-account': typeof ApiPublicMobileAccountRoute
+  '/api/public/mobile-contents': typeof ApiPublicMobileContentsRoute
+  '/api/public/mobile-support': typeof ApiPublicMobileSupportRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/conta': typeof AuthenticatedContaIndexRoute
+  '/conta/curso/$productId': typeof AuthenticatedContaCursoProductIdRoute
+  '/conta/ebook/$productId': typeof AuthenticatedContaEbookProductIdRoute
+  '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
+  '/api/public/mobile-course/$id': typeof ApiPublicMobileCourseIdRoute
+  '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -196,16 +410,41 @@ export interface FileRoutesById {
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
-  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/carrinho': typeof AuthenticatedCarrinhoRoute
+  '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/_authenticated/admin/alunos': typeof AuthenticatedAdminAlunosRoute
+  '/_authenticated/admin/atendimento': typeof AuthenticatedAdminAtendimentoRoute
+  '/_authenticated/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
+  '/_authenticated/admin/configuracoes': typeof AuthenticatedAdminConfiguracoesRoute
+  '/_authenticated/admin/conteudo': typeof AuthenticatedAdminConteudoRoute
+  '/_authenticated/admin/cupons': typeof AuthenticatedAdminCuponsRoute
+  '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/_authenticated/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/_authenticated/conta/biblioteca': typeof AuthenticatedContaBibliotecaRoute
+  '/_authenticated/conta/compras': typeof AuthenticatedContaComprasRoute
   '/_authenticated/conta/cursos': typeof AuthenticatedContaCursosRoute
+  '/_authenticated/conta/favoritos': typeof AuthenticatedContaFavoritosRoute
+  '/_authenticated/conta/notificacoes': typeof AuthenticatedContaNotificacoesRoute
+  '/_authenticated/conta/perfil': typeof AuthenticatedContaPerfilRoute
   '/_authenticated/conta/suporte': typeof AuthenticatedContaSuporteRoute
+  '/_authenticated/pedido/$id': typeof AuthenticatedPedidoIdRoute
+  '/api/ebooks/$productId': typeof ApiEbooksProductIdRoute
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
+  '/api/public/mobile-account': typeof ApiPublicMobileAccountRoute
+  '/api/public/mobile-contents': typeof ApiPublicMobileContentsRoute
+  '/api/public/mobile-support': typeof ApiPublicMobileSupportRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/conta/': typeof AuthenticatedContaIndexRoute
+  '/_authenticated/conta/curso/$productId': typeof AuthenticatedContaCursoProductIdRoute
+  '/_authenticated/conta/ebook/$productId': typeof AuthenticatedContaEbookProductIdRoute
+  '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
+  '/api/public/mobile-course/$id': typeof ApiPublicMobileCourseIdRoute
+  '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -222,14 +461,39 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/admin'
     | '/carrinho'
+    | '/checkout'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/admin/alunos'
+    | '/admin/atendimento'
+    | '/admin/categorias'
+    | '/admin/configuracoes'
+    | '/admin/conteudo'
+    | '/admin/cupons'
+    | '/admin/pedidos'
+    | '/admin/produtos'
     | '/conta/biblioteca'
+    | '/conta/compras'
     | '/conta/cursos'
+    | '/conta/favoritos'
+    | '/conta/notificacoes'
+    | '/conta/perfil'
     | '/conta/suporte'
+    | '/pedido/$id'
+    | '/api/ebooks/$productId'
+    | '/api/public/catalog'
+    | '/api/public/mobile-account'
+    | '/api/public/mobile-contents'
+    | '/api/public/mobile-support'
     | '/api/public/version'
+    | '/admin/'
     | '/conta/'
+    | '/conta/curso/$productId'
+    | '/conta/ebook/$productId'
+    | '/api/public/infinitepay/webhook'
     | '/api/public/media/$'
+    | '/api/public/mobile-course/$id'
+    | '/api/public/resend/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -242,16 +506,40 @@ export interface FileRouteTypes {
     | '/recuperar-senha'
     | '/reset-password'
     | '/sobre'
-    | '/admin'
     | '/carrinho'
+    | '/checkout'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/admin/alunos'
+    | '/admin/atendimento'
+    | '/admin/categorias'
+    | '/admin/configuracoes'
+    | '/admin/conteudo'
+    | '/admin/cupons'
+    | '/admin/pedidos'
+    | '/admin/produtos'
     | '/conta/biblioteca'
+    | '/conta/compras'
     | '/conta/cursos'
+    | '/conta/favoritos'
+    | '/conta/notificacoes'
+    | '/conta/perfil'
     | '/conta/suporte'
+    | '/pedido/$id'
+    | '/api/ebooks/$productId'
+    | '/api/public/catalog'
+    | '/api/public/mobile-account'
+    | '/api/public/mobile-contents'
+    | '/api/public/mobile-support'
     | '/api/public/version'
+    | '/admin'
     | '/conta'
+    | '/conta/curso/$productId'
+    | '/conta/ebook/$productId'
+    | '/api/public/infinitepay/webhook'
     | '/api/public/media/$'
+    | '/api/public/mobile-course/$id'
+    | '/api/public/resend/webhook'
   id:
     | '__root__'
     | '/'
@@ -267,14 +555,39 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/_authenticated/admin'
     | '/_authenticated/carrinho'
+    | '/_authenticated/checkout'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/_authenticated/admin/alunos'
+    | '/_authenticated/admin/atendimento'
+    | '/_authenticated/admin/categorias'
+    | '/_authenticated/admin/configuracoes'
+    | '/_authenticated/admin/conteudo'
+    | '/_authenticated/admin/cupons'
+    | '/_authenticated/admin/pedidos'
+    | '/_authenticated/admin/produtos'
     | '/_authenticated/conta/biblioteca'
+    | '/_authenticated/conta/compras'
     | '/_authenticated/conta/cursos'
+    | '/_authenticated/conta/favoritos'
+    | '/_authenticated/conta/notificacoes'
+    | '/_authenticated/conta/perfil'
     | '/_authenticated/conta/suporte'
+    | '/_authenticated/pedido/$id'
+    | '/api/ebooks/$productId'
+    | '/api/public/catalog'
+    | '/api/public/mobile-account'
+    | '/api/public/mobile-contents'
+    | '/api/public/mobile-support'
     | '/api/public/version'
+    | '/_authenticated/admin/'
     | '/_authenticated/conta/'
+    | '/_authenticated/conta/curso/$productId'
+    | '/_authenticated/conta/ebook/$productId'
+    | '/api/public/infinitepay/webhook'
     | '/api/public/media/$'
+    | '/api/public/mobile-course/$id'
+    | '/api/public/resend/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -291,8 +604,16 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   InstitucionalSlugRoute: typeof InstitucionalSlugRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
+  ApiEbooksProductIdRoute: typeof ApiEbooksProductIdRoute
+  ApiPublicCatalogRoute: typeof ApiPublicCatalogRoute
+  ApiPublicMobileAccountRoute: typeof ApiPublicMobileAccountRoute
+  ApiPublicMobileContentsRoute: typeof ApiPublicMobileContentsRoute
+  ApiPublicMobileSupportRoute: typeof ApiPublicMobileSupportRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicInfinitepayWebhookRoute: typeof ApiPublicInfinitepayWebhookRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
+  ApiPublicMobileCourseIdRoute: typeof ApiPublicMobileCourseIdRoute
+  ApiPublicResendWebhookRoute: typeof ApiPublicResendWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -388,6 +709,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCarrinhoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/checkout': {
+      id: '/_authenticated/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof AuthenticatedCheckoutRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/institucional/$slug': {
       id: '/institucional/$slug'
       path: '/institucional/$slug'
@@ -401,6 +729,69 @@ declare module '@tanstack/react-router' {
       fullPath: '/produto/$slug'
       preLoaderRoute: typeof ProdutoSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/alunos': {
+      id: '/_authenticated/admin/alunos'
+      path: '/alunos'
+      fullPath: '/admin/alunos'
+      preLoaderRoute: typeof AuthenticatedAdminAlunosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/atendimento': {
+      id: '/_authenticated/admin/atendimento'
+      path: '/atendimento'
+      fullPath: '/admin/atendimento'
+      preLoaderRoute: typeof AuthenticatedAdminAtendimentoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/categorias': {
+      id: '/_authenticated/admin/categorias'
+      path: '/categorias'
+      fullPath: '/admin/categorias'
+      preLoaderRoute: typeof AuthenticatedAdminCategoriasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/configuracoes': {
+      id: '/_authenticated/admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/admin/configuracoes'
+      preLoaderRoute: typeof AuthenticatedAdminConfiguracoesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/conteudo': {
+      id: '/_authenticated/admin/conteudo'
+      path: '/conteudo'
+      fullPath: '/admin/conteudo'
+      preLoaderRoute: typeof AuthenticatedAdminConteudoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/cupons': {
+      id: '/_authenticated/admin/cupons'
+      path: '/cupons'
+      fullPath: '/admin/cupons'
+      preLoaderRoute: typeof AuthenticatedAdminCuponsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/pedidos': {
+      id: '/_authenticated/admin/pedidos'
+      path: '/pedidos'
+      fullPath: '/admin/pedidos'
+      preLoaderRoute: typeof AuthenticatedAdminPedidosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/produtos': {
+      id: '/_authenticated/admin/produtos'
+      path: '/produtos'
+      fullPath: '/admin/produtos'
+      preLoaderRoute: typeof AuthenticatedAdminProdutosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/conta/': {
       id: '/_authenticated/conta/'
@@ -416,11 +807,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedContaBibliotecaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/conta/compras': {
+      id: '/_authenticated/conta/compras'
+      path: '/conta/compras'
+      fullPath: '/conta/compras'
+      preLoaderRoute: typeof AuthenticatedContaComprasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/conta/cursos': {
       id: '/_authenticated/conta/cursos'
       path: '/conta/cursos'
       fullPath: '/conta/cursos'
       preLoaderRoute: typeof AuthenticatedContaCursosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/conta/favoritos': {
+      id: '/_authenticated/conta/favoritos'
+      path: '/conta/favoritos'
+      fullPath: '/conta/favoritos'
+      preLoaderRoute: typeof AuthenticatedContaFavoritosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/conta/notificacoes': {
+      id: '/_authenticated/conta/notificacoes'
+      path: '/conta/notificacoes'
+      fullPath: '/conta/notificacoes'
+      preLoaderRoute: typeof AuthenticatedContaNotificacoesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/conta/perfil': {
+      id: '/_authenticated/conta/perfil'
+      path: '/conta/perfil'
+      fullPath: '/conta/perfil'
+      preLoaderRoute: typeof AuthenticatedContaPerfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/conta/suporte': {
@@ -430,11 +849,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedContaSuporteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pedido/$id': {
+      id: '/_authenticated/pedido/$id'
+      path: '/pedido/$id'
+      fullPath: '/pedido/$id'
+      preLoaderRoute: typeof AuthenticatedPedidoIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/ebooks/$productId': {
+      id: '/api/ebooks/$productId'
+      path: '/api/ebooks/$productId'
+      fullPath: '/api/ebooks/$productId'
+      preLoaderRoute: typeof ApiEbooksProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/catalog': {
+      id: '/api/public/catalog'
+      path: '/api/public/catalog'
+      fullPath: '/api/public/catalog'
+      preLoaderRoute: typeof ApiPublicCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mobile-account': {
+      id: '/api/public/mobile-account'
+      path: '/api/public/mobile-account'
+      fullPath: '/api/public/mobile-account'
+      preLoaderRoute: typeof ApiPublicMobileAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mobile-contents': {
+      id: '/api/public/mobile-contents'
+      path: '/api/public/mobile-contents'
+      fullPath: '/api/public/mobile-contents'
+      preLoaderRoute: typeof ApiPublicMobileContentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mobile-support': {
+      id: '/api/public/mobile-support'
+      path: '/api/public/mobile-support'
+      fullPath: '/api/public/mobile-support'
+      preLoaderRoute: typeof ApiPublicMobileSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
       fullPath: '/api/public/version'
       preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/conta/curso/$productId': {
+      id: '/_authenticated/conta/curso/$productId'
+      path: '/conta/curso/$productId'
+      fullPath: '/conta/curso/$productId'
+      preLoaderRoute: typeof AuthenticatedContaCursoProductIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/conta/ebook/$productId': {
+      id: '/_authenticated/conta/ebook/$productId'
+      path: '/conta/ebook/$productId'
+      fullPath: '/conta/ebook/$productId'
+      preLoaderRoute: typeof AuthenticatedContaEbookProductIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/infinitepay/webhook': {
+      id: '/api/public/infinitepay/webhook'
+      path: '/api/public/infinitepay/webhook'
+      fullPath: '/api/public/infinitepay/webhook'
+      preLoaderRoute: typeof ApiPublicInfinitepayWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/media/$': {
@@ -444,25 +926,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMediaSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/mobile-course/$id': {
+      id: '/api/public/mobile-course/$id'
+      path: '/api/public/mobile-course/$id'
+      fullPath: '/api/public/mobile-course/$id'
+      preLoaderRoute: typeof ApiPublicMobileCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/resend/webhook': {
+      id: '/api/public/resend/webhook'
+      path: '/api/public/resend/webhook'
+      fullPath: '/api/public/resend/webhook'
+      preLoaderRoute: typeof ApiPublicResendWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAlunosRoute: typeof AuthenticatedAdminAlunosRoute
+  AuthenticatedAdminAtendimentoRoute: typeof AuthenticatedAdminAtendimentoRoute
+  AuthenticatedAdminCategoriasRoute: typeof AuthenticatedAdminCategoriasRoute
+  AuthenticatedAdminConfiguracoesRoute: typeof AuthenticatedAdminConfiguracoesRoute
+  AuthenticatedAdminConteudoRoute: typeof AuthenticatedAdminConteudoRoute
+  AuthenticatedAdminCuponsRoute: typeof AuthenticatedAdminCuponsRoute
+  AuthenticatedAdminPedidosRoute: typeof AuthenticatedAdminPedidosRoute
+  AuthenticatedAdminProdutosRoute: typeof AuthenticatedAdminProdutosRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAlunosRoute: AuthenticatedAdminAlunosRoute,
+  AuthenticatedAdminAtendimentoRoute: AuthenticatedAdminAtendimentoRoute,
+  AuthenticatedAdminCategoriasRoute: AuthenticatedAdminCategoriasRoute,
+  AuthenticatedAdminConfiguracoesRoute: AuthenticatedAdminConfiguracoesRoute,
+  AuthenticatedAdminConteudoRoute: AuthenticatedAdminConteudoRoute,
+  AuthenticatedAdminCuponsRoute: AuthenticatedAdminCuponsRoute,
+  AuthenticatedAdminPedidosRoute: AuthenticatedAdminPedidosRoute,
+  AuthenticatedAdminProdutosRoute: AuthenticatedAdminProdutosRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedCarrinhoRoute: typeof AuthenticatedCarrinhoRoute
+  AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
   AuthenticatedContaBibliotecaRoute: typeof AuthenticatedContaBibliotecaRoute
+  AuthenticatedContaComprasRoute: typeof AuthenticatedContaComprasRoute
   AuthenticatedContaCursosRoute: typeof AuthenticatedContaCursosRoute
+  AuthenticatedContaFavoritosRoute: typeof AuthenticatedContaFavoritosRoute
+  AuthenticatedContaNotificacoesRoute: typeof AuthenticatedContaNotificacoesRoute
+  AuthenticatedContaPerfilRoute: typeof AuthenticatedContaPerfilRoute
   AuthenticatedContaSuporteRoute: typeof AuthenticatedContaSuporteRoute
+  AuthenticatedPedidoIdRoute: typeof AuthenticatedPedidoIdRoute
   AuthenticatedContaIndexRoute: typeof AuthenticatedContaIndexRoute
+  AuthenticatedContaCursoProductIdRoute: typeof AuthenticatedContaCursoProductIdRoute
+  AuthenticatedContaEbookProductIdRoute: typeof AuthenticatedContaEbookProductIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedCarrinhoRoute: AuthenticatedCarrinhoRoute,
+  AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
   AuthenticatedContaBibliotecaRoute: AuthenticatedContaBibliotecaRoute,
+  AuthenticatedContaComprasRoute: AuthenticatedContaComprasRoute,
   AuthenticatedContaCursosRoute: AuthenticatedContaCursosRoute,
+  AuthenticatedContaFavoritosRoute: AuthenticatedContaFavoritosRoute,
+  AuthenticatedContaNotificacoesRoute: AuthenticatedContaNotificacoesRoute,
+  AuthenticatedContaPerfilRoute: AuthenticatedContaPerfilRoute,
   AuthenticatedContaSuporteRoute: AuthenticatedContaSuporteRoute,
+  AuthenticatedPedidoIdRoute: AuthenticatedPedidoIdRoute,
   AuthenticatedContaIndexRoute: AuthenticatedContaIndexRoute,
+  AuthenticatedContaCursoProductIdRoute: AuthenticatedContaCursoProductIdRoute,
+  AuthenticatedContaEbookProductIdRoute: AuthenticatedContaEbookProductIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -482,8 +1021,16 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   InstitucionalSlugRoute: InstitucionalSlugRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
+  ApiEbooksProductIdRoute: ApiEbooksProductIdRoute,
+  ApiPublicCatalogRoute: ApiPublicCatalogRoute,
+  ApiPublicMobileAccountRoute: ApiPublicMobileAccountRoute,
+  ApiPublicMobileContentsRoute: ApiPublicMobileContentsRoute,
+  ApiPublicMobileSupportRoute: ApiPublicMobileSupportRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicInfinitepayWebhookRoute: ApiPublicInfinitepayWebhookRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
+  ApiPublicMobileCourseIdRoute: ApiPublicMobileCourseIdRoute,
+  ApiPublicResendWebhookRoute: ApiPublicResendWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

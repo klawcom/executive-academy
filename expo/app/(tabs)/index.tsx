@@ -1,0 +1,134 @@
+import { Image } from "expo-image";
+import { useRouter } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from "react-native";
+
+import { AuthGate } from "@/components/AuthGate";
+import { Text } from "@/components/ui/Text";
+import { getMobileMyContents, type GetMobileMyContentsOutput } from "@/lib/api.gen";
+import { useSession } from "@/lib/supabase-auth";
+import { useThemeColors } from "@/lib/theme";
+
+export default function MyContentsScreen() {
+  const { session, loading: authLoading } = useSession();
+  const router = useRouter();
+  const colors = useThemeColors();
+  const [data, setData] = useState<GetMobileMyContentsOutput | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    if (!session) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await getMobileMyContents();
+      setData(res);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Não foi possível carregar seus conteúdos.");
+    } finally {
+      setLoading(false);
+    }
+  }, [session]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  if (authLoading) {
+    return (
+      <View className="flex-1 items-center justify-center bg-background">
+        <ActivityIndicator color={colors.primary} />
+      </View>
+    );
+  }
+
+  if (!session) {
+    return <AuthGate />;
+  }
+
+  return (
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerStyle={{ padding: 16, gap: 20 }}
+      refreshControl={<RefreshControl refreshing={loading} onRefresh={() => void load()} tintColor={colors.primary} />}
+    >
+      <View className="gap-1">
+        <Text className="text-xs font-bold uppercase tracking-widest text-primary">Acesso vitalício</Text>
+        <Text variant="title" className="font-bold">
+          Olá{data?.fullName ? `, ${data.fullName.split(" ")[0]}` : ""}
+        </Text>
+      </View>
+
+      {error ? (
+        <View className="rounded-2xl border border-destructive/40 bg-card p-4 gap-3">
+          <Text className="text-sm text-destructive">{error}</Text>
+          <Pressable onPress={() => void load()} className="self-start rounded-lg bg-primary px-4 py-2">
+            <Text className="text-sm font-bold text-primary-foreground">Tentar novamente</Text>
+          </Pressable>
+        </View>
+      ) : null}
+
+      <View className="gap-3">
+        <Text className="text-lg font-bold">Meus Cursos</Text>
+        {!data?.courses.length ? (
+          <View className="rounded-2xl border border-border bg-card p-5">
+            <Text className="text-sm text-muted-foreground">
+              Você ainda não possui cursos desbloqueados na sua conta.
+            </Text>
+          </View>
+        ) : (
+          data.courses.map((course) => (
+            <Pressable
+              key={course.productId}
+              onPress={() => router.push({ pathname: "/curso/[id]", params: { id: course.productId } })}
+              className="overflow-hidden rounded-2xl border border-border bg-card"
+            >
+              {course.coverUrl ? (
+                <Image source={{ uri: course.coverUrl }} style={{ width: "100%", height: 150 }} contentFit="cover" />
+              ) : null}
+              <View className="p-4 gap-1.5">
+                <Text className="text-xs font-bold uppercase text-primary">Curso · Acesso vitalício</Text>
+                <Text className="text-base font-bold text-card-foreground">{course.title}</Text>
+                {course.shortDescription ? (
+                  <Text className="text-sm text-muted-foreground" numberOfLines={2}>
+                    {course.shortDescription}
+                  </Text>
+                ) : null}
+              </View>
+            </Pressable>
+          ))
+        )}
+      </View>
+
+      <View className="gap-3">
+        <Text className="text-lg font-bold">Minha Biblioteca (E-books)</Text>
+        {!data?.ebooks.length ? (
+          <View className="rounded-2xl border border-border bg-card p-5">
+            <Text className="text-sm text-muted-foreground">
+              Você ainda não possui e-books desbloqueados na sua conta.
+            </Text>
+          </View>
+        ) : (
+          data.ebooks.map((ebook) => (
+            <View key={ebook.productId} className="overflow-hidden rounded-2xl border border-border bg-card">
+              {ebook.coverUrl ? (
+                <Image source={{ uri: ebook.coverUrl }} style={{ width: "100%", height: 150 }} contentFit="cover" />
+              ) : null}
+              <View className="p-4 gap-1.5">
+                <Text className="text-xs font-bold uppercase text-primary">E-book · Acesso vitalício</Text>
+                <Text className="text-base font-bold text-card-foreground">{ebook.title}</Text>
+                {ebook.author ? <Text className="text-xs text-muted-foreground">Autor(a): {ebook.author}</Text> : null}
+                {ebook.shortDescription ? (
+                  <Text className="text-sm text-muted-foreground" numberOfLines={2}>
+                    {ebook.shortDescription}
+                  </Text>
+                ) : null}
+              </View>
+            </View>
+          ))
+        )}
+      </View>
+    </ScrollView>
+  );
+}
