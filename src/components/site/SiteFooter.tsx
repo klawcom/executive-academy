@@ -5,6 +5,8 @@ import { Seal } from "@/components/brand/Seal";
 import { BRAND } from "@/lib/brand";
 import { siteSettingsQuery } from "@/lib/catalog.functions";
 
+import { InstallAppButton } from "./InstallApp";
+
 const SOCIAL: { key: string; label: string }[] = [
   { key: "instagram", label: "Instagram" },
   { key: "linkedin", label: "LinkedIn" },
@@ -31,6 +33,7 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="eyebrow">{BRAND.tagline}</p>
+          <InstallAppButton />
         </div>
 
         <nav aria-label="Catálogo" className="space-y-2 text-sm">

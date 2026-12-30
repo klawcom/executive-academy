@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { InstallAppBanner } from "./InstallApp";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -17,6 +18,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <InstallAppBanner />
     </div>
   );
 }

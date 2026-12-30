@@ -90,6 +90,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "EXECUTIVE ACADEMY — Capacitação Executiva." },
       { name: "description", content: "Cursos online e e-books de capacitação executiva, com acesso vitalício ao que você comprar." },
       { name: "author", content: "EXECUTIVE ACADEMY" },
+      { name: "theme-color", content: "#0b0b0a" },
+      { name: "apple-mobile-web-app-title", content: "EXECUTIVE ACADEMY" },
       { property: "og:title", content: "EXECUTIVE ACADEMY — Capacitação Executiva." },
       { property: "og:description", content: "Cursos online e e-books de capacitação executiva, com acesso vitalício ao que você comprar." },
       { property: "og:type", content: "website" },
@@ -101,6 +103,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
