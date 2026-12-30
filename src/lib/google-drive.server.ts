@@ -18,22 +18,37 @@ export interface DrivePdfMetadata {
   validationError: string | null;
 }
 
-export async function validateDrivePdf(fileId: string): Promise<DrivePdfMetadata> {
+function getDriveAuthHeaders(rangeHeader?: string | null): Record<string, string> {
   const apiKey = process.env["LOVABLE_API_KEY"];
-  if (!apiKey) {
+  const connKey = process.env["GOOGLE_DRIVE_API_KEY"];
+  if (!apiKey || !connKey) {
+    throw new Error("DRIVE_NOT_CONFIGURED");
+  }
+  return {
+    Authorization: `Bearer ${apiKey}`,
+    "X-Connection-Api-Key": connKey,
+    ...(rangeHeader ? { Range: rangeHeader } : {}),
+  };
+}
+
+export async function validateDrivePdf(fileId: string): Promise<DrivePdfMetadata> {
+  let headers: Record<string, string>;
+  try {
+    headers = getDriveAuthHeaders();
+  } catch {
     return {
       fileId,
       fileName: null,
       mimeType: null,
       sizeBytes: null,
       validatedAt: null,
-      validationError: "Conector Google Drive (LOVABLE_API_KEY) ainda não configurado no servidor.",
+      validationError: "Conector Google Drive (LOVABLE_API_KEY / GOOGLE_DRIVE_API_KEY) ainda não configurado no servidor.",
     };
   }
 
   const res = await fetch(
     `${DRIVE_BASE}/files/${encodeURIComponent(fileId)}?fields=id,name,mimeType,size`,
-    { headers: { Authorization: `Bearer ${apiKey}` } },
+    { headers },
   );
 
   if (!res.ok) {
@@ -70,15 +85,6 @@ export async function validateDrivePdf(fileId: string): Promise<DrivePdfMetadata
 }
 
 export async function fetchDriveFileStream(fileId: string, rangeHeader: string | null): Promise<Response> {
-  const apiKey = process.env["LOVABLE_API_KEY"];
-  if (!apiKey) {
-    throw new Error("DRIVE_NOT_CONFIGURED");
-  }
-
-  return fetch(`${DRIVE_BASE}/files/${encodeURIComponent(fileId)}?alt=media`, {
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      ...(rangeHeader ? { Range: rangeHeader } : {}),
-    },
-  });
+  const headers = getDriveAuthHeaders(rangeHeader);
+  return fetch(`${DRIVE_BASE}/files/${encodeURIComponent(fileId)}?alt=media`, { headers });
 }

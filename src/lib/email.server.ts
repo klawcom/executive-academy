@@ -92,6 +92,7 @@ async function sendViaResendProvider(params: {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${authToken}`,
+      ...(lovableKey && resendKey ? { "X-Connection-Api-Key": resendKey } : {}),
     },
     body: JSON.stringify({
       from,
