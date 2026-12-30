@@ -174,10 +174,19 @@ export async function fulfillOrder(orderId: string): Promise<{ granted: number }
   }
 
   if (targets.length > 0) {
-    await supabaseAdmin
+    const { data: existing } = await supabaseAdmin
       .from("entitlements")
-      .upsert(
-        targets.map((t) => ({
+      .select("product_id, order_item_id")
+      .eq("order_id", order.id);
+
+    const existingKeys = new Set(
+      (existing ?? []).map((e) => `${e.product_id}:${e.order_item_id ?? ""}`),
+    );
+    const missing = targets.filter((t) => !existingKeys.has(`${t.productId}:${t.orderItemId}`));
+
+    if (missing.length > 0) {
+      const { error: insertErr } = await supabaseAdmin.from("entitlements").insert(
+        missing.map((t) => ({
           user_id: t.userId,
           product_id: t.productId,
           order_id: t.orderId,
@@ -185,9 +194,11 @@ export async function fulfillOrder(orderId: string): Promise<{ granted: number }
           source: t.source,
           access_status: "active",
         })),
-        { onConflict: "user_id,product_id,order_item_id", ignoreDuplicates: true },
-      )
-      .throwOnError();
+      );
+      if (insertErr && insertErr.code !== "23505") {
+        throw insertErr;
+      }
+    }
   }
 
   await supabaseAdmin

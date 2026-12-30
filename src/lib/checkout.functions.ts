@@ -399,7 +399,7 @@ export const verifyOrderPayment = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
     const { getPaymentGateway } = await import("./payment-gateway.server");
-    const { confirmPaidOrder } = await import("./entitlements.server");
+    const { confirmPaidOrder, fulfillOrder } = await import("./entitlements.server");
 
     const { data: order } = await db
       .from("orders")
@@ -409,7 +409,10 @@ export const verifyOrderPayment = createServerFn({ method: "POST" })
       .maybeSingle();
 
     if (!order) return { status: "not_found" };
-    if (order.status === "paid") return { status: "paid" };
+    if (order.status === "paid") {
+      await fulfillOrder(order.id);
+      return { status: "paid" };
+    }
 
     const { data: payment } = await db
       .from("payments")
