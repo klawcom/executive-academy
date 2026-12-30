@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Executive Academy: Cursos",
+        "subtitle": "Aulas, e-books e biblioteca",
+        "description": "Seus cursos e e-books em um só lugar.\n\nO Executive Academy reúne tudo o que você comprou em uma área simples de usar. Entre com a sua conta e acesse o conteúdo quando quiser, com acesso vitalício aos materiais.\n\nMeus Cursos\nVeja os cursos que você adquiriu e continue de onde parou, direto na tela inicial.\n\nMinha Biblioteca\nOrganize seus e-books em uma biblioteca pessoal. Leia o PDF dentro do aplicativo ou baixe o arquivo para guardar.\n\nCatálogo\nExplore os produtos publicados e encontre o próximo conteúdo para o seu aprendizado.\n\nSuporte dentro do app\nPrecisa de ajuda? Abra um novo chamado e acompanhe todos os seus chamados na própria aba de suporte.\n\nControle da sua conta\nNo perfil, você pode encerrar a sessão ou excluir a sua conta quando quiser.\n\nBaixe agora e leve seu aprendizado para qualquer lugar.",
+        "keywords": [
+          "educação",
+          "ensino",
+          "estudo",
+          "leitura",
+          "pdf",
+          "livros",
+          "online",
+          "treinamento",
+          "digital",
+          "aprender",
+          "conteúdo"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Executive Academy",
+        "shortDescription": "Seus cursos e e-books com acesso vitalício, leitura em PDF e suporte no app.",
+        "fullDescription": "Executive Academy é o aplicativo para acessar os cursos online e os e-books que você adquiriu, tudo em um só lugar. Depois de entrar com a sua conta, o conteúdo fica disponível quando você quiser, com acesso vitalício.\n\nMeus cursos\nA tela inicial mostra os cursos da sua conta. Abra qualquer um deles para continuar seus estudos sem complicação.\n\nBiblioteca de e-books\nSua biblioteca pessoal reúne os livros digitais comprados. Você pode ler o PDF direto na tela ou baixar o arquivo para consultar depois.\n\nCatálogo de produtos\nNa aba de catálogo, é possível conhecer os produtos publicados e descobrir novos conteúdos de aprendizado e desenvolvimento profissional.\n\nSuporte por chamados\nSe surgir uma dúvida, abra um novo chamado pelo aplicativo. A lista de chamados mostra o andamento de cada solicitação, de forma organizada.\n\nConta sob o seu controle\nNa aba de perfil, você vê qual conta está conectada, pode encerrar a sessão com um toque ou excluir a conta caso prefira.\n\nUm jeito prático de estudar no celular, com materiais organizados e atendimento à mão. Instale e comece a aprender hoje."
+      }
+    }
+  }
+}
