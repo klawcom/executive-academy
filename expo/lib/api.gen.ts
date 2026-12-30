@@ -100,6 +100,23 @@ export function getMobileCourseDetail(input: GetMobileCourseDetailInput): Promis
   return api.get<GetMobileCourseDetailOutput>(`/api/public/mobile-course/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetMobileEbookDetailInput {
+  id: string;
+}
+export interface GetMobileEbookDetailOutput {
+  productId: string;
+  title: string;
+  author: string | null;
+  shortDescription: string;
+  allowRead: boolean;
+  allowDownload: boolean;
+  fileName: string | null;
+}
+export function getMobileEbookDetail(input: GetMobileEbookDetailInput): Promise<GetMobileEbookDetailOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetMobileEbookDetailOutput>(`/api/public/mobile-ebook/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface GetMobileMyContentsOutput {
   fullName: string;
   email: string;

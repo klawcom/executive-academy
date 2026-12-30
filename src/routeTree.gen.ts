@@ -54,6 +54,7 @@ import { Route as AuthenticatedContaEbookProductIdRouteImport } from './routes/_
 import { Route as ApiPublicInfinitepayWebhookRouteImport } from './routes/api/public/infinitepay/webhook'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
 import { Route as ApiPublicMobileCourseIdRouteImport } from './routes/api/public/mobile-course.$id'
+import { Route as ApiPublicMobileEbookIdRouteImport } from './routes/api/public/mobile-ebook.$id'
 import { Route as ApiPublicResendWebhookRouteImport } from './routes/api/public/resend/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -298,6 +299,11 @@ const ApiPublicMobileCourseIdRoute = ApiPublicMobileCourseIdRouteImport.update({
   path: '/api/public/mobile-course/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMobileEbookIdRoute = ApiPublicMobileEbookIdRouteImport.update({
+  id: '/api/public/mobile-ebook/$id',
+  path: '/api/public/mobile-ebook/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicResendWebhookRoute = ApiPublicResendWebhookRouteImport.update({
   id: '/api/public/resend/webhook',
   path: '/api/public/resend/webhook',
@@ -349,6 +355,7 @@ export interface FileRoutesByFullPath {
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/mobile-course/$id': typeof ApiPublicMobileCourseIdRoute
+  '/api/public/mobile-ebook/$id': typeof ApiPublicMobileEbookIdRoute
   '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -395,6 +402,7 @@ export interface FileRoutesByTo {
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/mobile-course/$id': typeof ApiPublicMobileCourseIdRoute
+  '/api/public/mobile-ebook/$id': typeof ApiPublicMobileEbookIdRoute
   '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
 }
 export interface FileRoutesById {
@@ -444,6 +452,7 @@ export interface FileRoutesById {
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/mobile-course/$id': typeof ApiPublicMobileCourseIdRoute
+  '/api/public/mobile-ebook/$id': typeof ApiPublicMobileEbookIdRoute
   '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
 }
 export interface FileRouteTypes {
@@ -493,6 +502,7 @@ export interface FileRouteTypes {
     | '/api/public/infinitepay/webhook'
     | '/api/public/media/$'
     | '/api/public/mobile-course/$id'
+    | '/api/public/mobile-ebook/$id'
     | '/api/public/resend/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -539,6 +549,7 @@ export interface FileRouteTypes {
     | '/api/public/infinitepay/webhook'
     | '/api/public/media/$'
     | '/api/public/mobile-course/$id'
+    | '/api/public/mobile-ebook/$id'
     | '/api/public/resend/webhook'
   id:
     | '__root__'
@@ -587,6 +598,7 @@ export interface FileRouteTypes {
     | '/api/public/infinitepay/webhook'
     | '/api/public/media/$'
     | '/api/public/mobile-course/$id'
+    | '/api/public/mobile-ebook/$id'
     | '/api/public/resend/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -613,6 +625,7 @@ export interface RootRouteChildren {
   ApiPublicInfinitepayWebhookRoute: typeof ApiPublicInfinitepayWebhookRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
   ApiPublicMobileCourseIdRoute: typeof ApiPublicMobileCourseIdRoute
+  ApiPublicMobileEbookIdRoute: typeof ApiPublicMobileEbookIdRoute
   ApiPublicResendWebhookRoute: typeof ApiPublicResendWebhookRoute
 }
 
@@ -933,6 +946,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMobileCourseIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/mobile-ebook/$id': {
+      id: '/api/public/mobile-ebook/$id'
+      path: '/api/public/mobile-ebook/$id'
+      fullPath: '/api/public/mobile-ebook/$id'
+      preLoaderRoute: typeof ApiPublicMobileEbookIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/resend/webhook': {
       id: '/api/public/resend/webhook'
       path: '/api/public/resend/webhook'
@@ -1030,6 +1050,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicInfinitepayWebhookRoute: ApiPublicInfinitepayWebhookRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
   ApiPublicMobileCourseIdRoute: ApiPublicMobileCourseIdRoute,
+  ApiPublicMobileEbookIdRoute: ApiPublicMobileEbookIdRoute,
   ApiPublicResendWebhookRoute: ApiPublicResendWebhookRoute,
 }
 export const routeTree = rootRouteImport

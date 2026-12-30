@@ -111,7 +111,11 @@ export default function MyContentsScreen() {
           </View>
         ) : (
           data.ebooks.map((ebook) => (
-            <View key={ebook.productId} className="overflow-hidden rounded-2xl border border-border bg-card">
+            <Pressable
+              key={ebook.productId}
+              onPress={() => router.push({ pathname: "/ebook/[id]", params: { id: ebook.productId } })}
+              className="overflow-hidden rounded-2xl border border-border bg-card"
+            >
               {ebook.coverUrl ? (
                 <Image source={{ uri: ebook.coverUrl }} style={{ width: "100%", height: 150 }} contentFit="cover" />
               ) : null}
@@ -125,7 +129,7 @@ export default function MyContentsScreen() {
                   </Text>
                 ) : null}
               </View>
-            </View>
+            </Pressable>
           ))
         )}
       </View>

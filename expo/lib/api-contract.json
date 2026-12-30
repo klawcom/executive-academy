@@ -272,6 +272,70 @@
       }
     },
     {
+      "name": "getMobileEbookDetail",
+      "method": "GET",
+      "path": "/api/public/mobile-ebook/$id",
+      "file": "src/routes/api/public/mobile-ebook.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shortDescription": {
+            "type": "string"
+          },
+          "allowRead": {
+            "type": "boolean"
+          },
+          "allowDownload": {
+            "type": "boolean"
+          },
+          "fileName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "productId",
+          "title",
+          "author",
+          "shortDescription",
+          "allowRead",
+          "allowDownload",
+          "fileName"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getMobileMyContents",
       "method": "GET",
       "path": "/api/public/mobile-contents",
@@ -458,6 +522,7 @@
     "src/routes/api/public/mobile-account.ts": "sha256:95f08078b37e57a5a0bf588b764365b42936b9ca378ddf1a2c9da347dfa9b338",
     "src/routes/api/public/mobile-contents.ts": "sha256:76461a397d900bcdd3475ac528795515ff0bc0517f0f49b5df0cdf6493a0ee83",
     "src/routes/api/public/mobile-course.$id.ts": "sha256:85cf2e8e47e2d3fe7eef4dd70426b694a417b706669964b0d91b0a5aaa323785",
+    "src/routes/api/public/mobile-ebook.$id.ts": "sha256:3aa879a5bdbc4c9207d812e98953c0492969902d7e797d048516219463d9a6c5",
     "src/routes/api/public/mobile-support.ts": "sha256:efc9370fd6e26e1c8fbcd17d6048e7edf1d8c3960431be5ed169743172a2818a",
     "src/routes/api/public/resend/webhook.ts": "sha256:e018e7704b82d05480b608429a1e203af95ff450395eb1b88dbc622cb0267ef3",
     "src/routes/api/public/version.ts": "sha256:387308158d67378fb2504cbf7d8469e0f0f4784eb6cf4c61d436f735bd87f248"
