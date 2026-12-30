@@ -37,7 +37,7 @@ export function CardGridSkeleton({ count = 4 }: { count?: number }) {
     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true" aria-label="Carregando">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="surface-flat overflow-hidden">
-          <Skeleton className="aspect-[4/3] w-full rounded-none" />
+          <Skeleton className="aspect-square w-full rounded-none" />
           <div className="space-y-2 p-4">
             <Skeleton className="h-5 w-3/4" />
             <Skeleton className="h-4 w-full" />

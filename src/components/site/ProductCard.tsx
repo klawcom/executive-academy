@@ -7,14 +7,14 @@ import { discountPercent, effectivePrice, formatMoney, PRODUCT_TYPE_LABEL } from
 /** Cover with the official seal as a quiet corner mark; a product without a cover shows the seal itself. */
 export function ProductCover({ product, priority = false }: { product: Pick<ProductSummary, "cover_url" | "title" | "type">; priority?: boolean }) {
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+    <div className="relative aspect-square w-full overflow-hidden bg-muted">
       {product.cover_url ? (
         <img
           src={product.cover_url}
           alt={`Capa de ${product.title}`}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
-          className="size-full object-cover"
+          className="size-full object-contain"
         />
       ) : (
         <div className="flex size-full items-center justify-center bg-linear-to-br from-secondary to-transparent">

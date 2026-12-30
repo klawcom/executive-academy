@@ -140,7 +140,7 @@ function ProductPage() {
           <div className="space-y-3">
             <div className="surface overflow-hidden">
               {shown ? (
-                <img src={shown.url} alt={shown.alt || product.title} fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
+                <img src={shown.url} alt={shown.alt || product.title} fetchPriority="high" className="aspect-square w-full bg-muted/30 object-contain" />
               ) : (
                 <ProductCover product={product} priority />
               )}
