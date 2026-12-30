@@ -17,14 +17,17 @@ import { Route as CombosRouteImport } from './routes/combos'
 import { Route as CursosRouteImport } from './routes/cursos'
 import { Route as EbooksRouteImport } from './routes/ebooks'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCarrinhoRouteImport } from './routes/_authenticated/carrinho'
 import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
 import { Route as InstitucionalSlugRouteImport } from './routes/institucional/$slug'
 import { Route as ProdutoSlugRouteImport } from './routes/produto/$slug'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAlunosRouteImport } from './routes/_authenticated/admin.alunos'
 import { Route as AuthenticatedAdminAtendimentoRouteImport } from './routes/_authenticated/admin.atendimento'
@@ -96,6 +99,11 @@ const EntrarRoute = EntrarRouteImport.update({
   path: '/entrar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecuperarSenhaRoute = RecuperarSenhaRouteImport.update({
   id: '/recuperar-senha',
   path: '/recuperar-senha',
@@ -111,6 +119,12 @@ const SobreRoute = SobreRouteImport.update({
   path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -134,6 +148,11 @@ const InstitucionalSlugRoute = InstitucionalSlugRouteImport.update({
 const ProdutoSlugRoute = ProdutoSlugRouteImport.update({
   id: '/produto/$slug',
   path: '/produto/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
@@ -318,14 +337,17 @@ export interface FileRoutesByFullPath {
   '/cursos': typeof CursosRoute
   '/ebooks': typeof EbooksRoute
   '/entrar': typeof EntrarRoute
+  '/mcp': typeof McpRoute
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/carrinho': typeof AuthenticatedCarrinhoRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/alunos': typeof AuthenticatedAdminAlunosRoute
   '/admin/atendimento': typeof AuthenticatedAdminAtendimentoRoute
   '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
@@ -366,13 +388,16 @@ export interface FileRoutesByTo {
   '/cursos': typeof CursosRoute
   '/ebooks': typeof EbooksRoute
   '/entrar': typeof EntrarRoute
+  '/mcp': typeof McpRoute
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/carrinho': typeof AuthenticatedCarrinhoRoute
   '/checkout': typeof AuthenticatedCheckoutRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/alunos': typeof AuthenticatedAdminAlunosRoute
   '/admin/atendimento': typeof AuthenticatedAdminAtendimentoRoute
   '/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
@@ -415,14 +440,17 @@ export interface FileRoutesById {
   '/cursos': typeof CursosRoute
   '/ebooks': typeof EbooksRoute
   '/entrar': typeof EntrarRoute
+  '/mcp': typeof McpRoute
   '/recuperar-senha': typeof RecuperarSenhaRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/carrinho': typeof AuthenticatedCarrinhoRoute
   '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/admin/alunos': typeof AuthenticatedAdminAlunosRoute
   '/_authenticated/admin/atendimento': typeof AuthenticatedAdminAtendimentoRoute
   '/_authenticated/admin/categorias': typeof AuthenticatedAdminCategoriasRoute
@@ -465,14 +493,17 @@ export interface FileRouteTypes {
     | '/cursos'
     | '/ebooks'
     | '/entrar'
+    | '/mcp'
     | '/recuperar-senha'
     | '/reset-password'
     | '/sobre'
+    | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/carrinho'
     | '/checkout'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/.lovable/oauth/consent'
     | '/admin/alunos'
     | '/admin/atendimento'
     | '/admin/categorias'
@@ -513,13 +544,16 @@ export interface FileRouteTypes {
     | '/cursos'
     | '/ebooks'
     | '/entrar'
+    | '/mcp'
     | '/recuperar-senha'
     | '/reset-password'
     | '/sobre'
+    | '/.well-known/oauth-protected-resource'
     | '/carrinho'
     | '/checkout'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/.lovable/oauth/consent'
     | '/admin/alunos'
     | '/admin/atendimento'
     | '/admin/categorias'
@@ -561,14 +595,17 @@ export interface FileRouteTypes {
     | '/cursos'
     | '/ebooks'
     | '/entrar'
+    | '/mcp'
     | '/recuperar-senha'
     | '/reset-password'
     | '/sobre'
+    | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/_authenticated/carrinho'
     | '/_authenticated/checkout'
     | '/institucional/$slug'
     | '/produto/$slug'
+    | '/.lovable/oauth/consent'
     | '/_authenticated/admin/alunos'
     | '/_authenticated/admin/atendimento'
     | '/_authenticated/admin/categorias'
@@ -611,11 +648,14 @@ export interface RootRouteChildren {
   CursosRoute: typeof CursosRoute
   EbooksRoute: typeof EbooksRoute
   EntrarRoute: typeof EntrarRoute
+  McpRoute: typeof McpRoute
   RecuperarSenhaRoute: typeof RecuperarSenhaRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SobreRoute: typeof SobreRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   InstitucionalSlugRoute: typeof InstitucionalSlugRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiEbooksProductIdRoute: typeof ApiEbooksProductIdRoute
   ApiPublicCatalogRoute: typeof ApiPublicCatalogRoute
   ApiPublicMobileAccountRoute: typeof ApiPublicMobileAccountRoute
@@ -687,6 +727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntrarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recuperar-senha': {
       id: '/recuperar-senha'
       path: '/recuperar-senha'
@@ -706,6 +753,13 @@ declare module '@tanstack/react-router' {
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -741,6 +795,13 @@ declare module '@tanstack/react-router' {
       path: '/produto/$slug'
       fullPath: '/produto/$slug'
       preLoaderRoute: typeof ProdutoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
@@ -1036,11 +1097,15 @@ const rootRouteChildren: RootRouteChildren = {
   CursosRoute: CursosRoute,
   EbooksRoute: EbooksRoute,
   EntrarRoute: EntrarRoute,
+  McpRoute: McpRoute,
   RecuperarSenhaRoute: RecuperarSenhaRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SobreRoute: SobreRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   InstitucionalSlugRoute: InstitucionalSlugRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiEbooksProductIdRoute: ApiEbooksProductIdRoute,
   ApiPublicCatalogRoute: ApiPublicCatalogRoute,
   ApiPublicMobileAccountRoute: ApiPublicMobileAccountRoute,

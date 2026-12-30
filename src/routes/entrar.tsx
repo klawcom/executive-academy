@@ -9,12 +9,10 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { PRIMARY_ADMIN_EMAIL } from "@/lib/brand";
+import { returnSearch } from "@/lib/oauth-return-path";
 
 export const Route = createFileRoute("/entrar")({
-  validateSearch: (s: Record<string, unknown>): { redirect?: string } => {
-    const r = s["redirect"];
-    return typeof r === "string" && r.startsWith("/") && !r.startsWith("//") ? { redirect: r } : {};
-  },
+  validateSearch: returnSearch,
   head: () => ({
     meta: [
       { title: "Entrar — EXECUTIVE ACADEMY" },
@@ -38,7 +36,10 @@ function SignInPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!loading && user) navigate({ to: search.redirect ?? "/conta", replace: true });
+    if (loading || !user) return;
+    // A full load keeps the query string of the page the person was sent here from.
+    if (search.redirect) window.location.replace(search.redirect);
+    else navigate({ to: "/conta", replace: true });
   }, [loading, user, navigate, search.redirect]);
 
   const submit = async (event: FormEvent) => {
@@ -60,11 +61,11 @@ function SignInPage() {
       footer={
         <>
           Ainda não tem conta?{" "}
-          <Link to="/cadastro" className="font-bold text-foreground underline-offset-4 hover:underline">Criar conta</Link>
+          <Link to="/cadastro" search={search.redirect ? { redirect: search.redirect } : {}} className="font-bold text-foreground underline-offset-4 hover:underline">Criar conta</Link>
         </>
       }
     >
-      <GoogleButton onError={setError} onSignedIn={() => undefined} />
+      <GoogleButton onError={setError} onSignedIn={() => undefined} returnTo={search.redirect} />
       <div className="flex items-center gap-3 text-sm text-muted-foreground">
         <span className="h-px flex-1 bg-border" /> ou com e-mail <span className="h-px flex-1 bg-border" />
       </div>
