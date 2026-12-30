@@ -66,5 +66,6 @@ export const handlers = apiHandlers(
 );
 
 export const Route = createFileRoute("/api/public/catalog")({
+  staticData: { sitemap: false },
   server: { handlers },
 });

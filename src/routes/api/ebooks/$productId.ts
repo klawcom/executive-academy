@@ -10,6 +10,7 @@ import { fetchDriveFileStream } from "@/lib/google-drive.server";
  * logs access to asset_access_logs, and proxies from Google Drive (Item 6).
  */
 export const Route = createFileRoute("/api/ebooks/$productId")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async ({ request, params }) => {

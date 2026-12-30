@@ -54,5 +54,6 @@ export const handlers = apiHandlers(
 );
 
 export const Route = createFileRoute("/api/public/mobile-ebook/$id")({
+  staticData: { sitemap: false },
   server: { handlers },
 });

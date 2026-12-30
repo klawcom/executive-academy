@@ -17,6 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { studentDashboardQuery, updateStudentProfile } from "@/lib/student.functions";
 
 export const Route = createFileRoute("/_authenticated/conta/perfil")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Meu Perfil — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: ProfilePage,
 });

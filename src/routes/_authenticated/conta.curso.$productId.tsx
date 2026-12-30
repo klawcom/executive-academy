@@ -12,6 +12,7 @@ import { coursePlayerQuery } from "@/lib/student.functions";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/conta/curso/$productId")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Assistir curso — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: CoursePlayerPage,
 });

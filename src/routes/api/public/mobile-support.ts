@@ -69,5 +69,6 @@ export const handlers = apiHandlers(
 );
 
 export const Route = createFileRoute("/api/public/mobile-support")({
+  staticData: { sitemap: false },
   server: { handlers },
 });

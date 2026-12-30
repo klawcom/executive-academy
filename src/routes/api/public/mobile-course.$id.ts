@@ -89,5 +89,6 @@ export const handlers = apiHandlers(
 );
 
 export const Route = createFileRoute("/api/public/mobile-course/$id")({
+  staticData: { sitemap: false },
   server: { handlers },
 });

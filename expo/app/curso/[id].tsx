@@ -5,10 +5,12 @@ import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 
 import { Text } from "@/components/ui/Text";
 import { getMobileCourseDetail, type GetMobileCourseDetailOutput } from "@/lib/api.gen";
+import { SAMPLE_COURSE, useSampleData } from "@/lib/sample-data";
 import { useThemeColors } from "@/lib/theme";
 
 export default function CourseDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const sample = useSampleData();
   const colors = useThemeColors();
   const [course, setCourse] = useState<GetMobileCourseDetailOutput | null>(null);
   const [loading, setLoading] = useState(true);
@@ -16,12 +18,18 @@ export default function CourseDetailScreen() {
 
   useEffect(() => {
     if (!id) return;
+    if (sample) {
+      setError(null);
+      setCourse(SAMPLE_COURSE);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     getMobileCourseDetail({ id })
       .then(setCourse)
       .catch((err) => setError(err instanceof Error ? err.message : "Erro ao carregar o curso."))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, sample]);
 
   return (
     <>
@@ -54,7 +62,7 @@ export default function CourseDetailScreen() {
                   <Pressable
                     key={lesson.id}
                     onPress={() => {
-                      if (!lesson.youtubeVideoId) return;
+                      if (sample || !lesson.youtubeVideoId) return;
                       void WebBrowser.openBrowserAsync(
                         `https://www.youtube-nocookie.com/embed/${lesson.youtubeVideoId}?rel=0`,
                       );

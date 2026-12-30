@@ -12,6 +12,7 @@ import { orderStatusQuery, verifyOrderPayment } from "@/lib/checkout.functions";
 import { formatDate, formatMoney, ORDER_STATUS_LABEL } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/pedido/$id")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Status do Pedido — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: OrderStatusPage,
 });

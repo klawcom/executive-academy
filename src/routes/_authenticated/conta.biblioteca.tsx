@@ -13,6 +13,7 @@ import { downloadProtectedEbook } from "@/lib/ebook-download";
 import { myEbooksQuery } from "@/lib/student.functions";
 
 export const Route = createFileRoute("/_authenticated/conta/biblioteca")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Minha Biblioteca — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: MyLibraryPage,
 });

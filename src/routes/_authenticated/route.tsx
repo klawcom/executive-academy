@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 // Everything under this folder needs a signed-in person. The session lives in the browser, so the gate runs there.
 export const Route = createFileRoute("/_authenticated")({
+  staticData: { sitemap: "exclude-subtree" },
   ssr: false,
   beforeLoad: async ({ location }) => {
     const { data } = await supabase.auth.getUser();

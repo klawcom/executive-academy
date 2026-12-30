@@ -10,6 +10,7 @@ const DESCRIPTION = "Cursos online em vídeo de capacitação executiva, com ace
 const FIXED_TYPE: string | undefined = "course";
 
 export const Route = createFileRoute("/cursos")({
+  staticData: { sitemap: true },
   validateSearch: catalogSearchSchema,
   loaderDeps: ({ search }) => mergeCatalogSearch(search, {}),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(catalogQuery(catalogFilters(deps, FIXED_TYPE))),

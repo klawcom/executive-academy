@@ -17,6 +17,7 @@ import { adminCouponsQuery, deleteAdminCoupon, upsertAdminCoupon } from "@/lib/a
 import { formatDate, formatMoney } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/cupons")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Cupons Admin — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: AdminCouponsPage,
 });

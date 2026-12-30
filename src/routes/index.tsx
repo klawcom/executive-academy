@@ -12,6 +12,7 @@ import { BRAND } from "@/lib/brand";
 import { homeQuery, siteSettingsQuery, type ProductSummary } from "@/lib/catalog.functions";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(homeQuery),
   head: () => ({
     meta: [

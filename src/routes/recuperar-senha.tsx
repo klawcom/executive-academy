@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/recuperar-senha")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Recuperar senha — EXECUTIVE ACADEMY" },

@@ -16,3 +16,5 @@ Detalhes e critérios em ANTIGRAVITY.md. Pausado por falta de créditos.
 - [ ] Fase 11 — conteúdo comercial e configurações (telas)
 - [ ] Fase 12 — QA final
 - [ ] Aplicativo de celular: telas (hoje só a estrutura e o ícone)
+- [x] Google Play screenshots: 4 em expo/assets/play/ (2 + 1 + 1 pedidos em sequência)
+- [x] Adicionar as 5 imagens enviadas pelo usuário (Android-*.png) como screenshots de loja para Android e iOS

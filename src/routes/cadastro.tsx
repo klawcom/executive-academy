@@ -19,6 +19,7 @@ const schema = z.object({
 });
 
 export const Route = createFileRoute("/cadastro")({
+  staticData: { sitemap: false },
   validateSearch: returnSearch,
   head: () => ({
     meta: [

@@ -33,6 +33,7 @@ import {
 import { formatMoney, PRODUCT_STATUS_LABEL, PRODUCT_TYPE_LABEL } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/admin/produtos")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Produtos Admin — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: AdminProductsPage,
 });

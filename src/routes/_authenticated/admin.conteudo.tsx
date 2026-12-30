@@ -25,6 +25,7 @@ import {
 } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/conteudo")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Conteúdo do site Admin — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: AdminSiteContentPage,
 });

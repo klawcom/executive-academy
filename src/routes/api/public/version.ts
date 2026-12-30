@@ -73,6 +73,7 @@ function decide(request: Request): Decision {
 }
 
 export const Route = createFileRoute("/api/public/version")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       OPTIONS: async () => new Response(null, { status: 204, headers: corsHeaders }),

@@ -11,6 +11,7 @@ import { downloadProtectedEbook } from "@/lib/ebook-download";
 import { ebookDetailQuery } from "@/lib/student.functions";
 
 export const Route = createFileRoute("/_authenticated/conta/ebook/$productId")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Leitor de E-book — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: EbookReaderPage,
 });

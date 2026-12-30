@@ -18,6 +18,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
+import { SampleDataLink } from "../lib/sample-data";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
@@ -84,6 +85,7 @@ export default function RootLayout() {
               <ThemeProvider value={navigationThemes[scheme]}>
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
+                <SampleDataLink />
                 <OSBridge />
                 <StatusBar style="auto" />
                 <LovableApiGate>

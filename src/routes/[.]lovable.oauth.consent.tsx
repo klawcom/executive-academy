@@ -13,6 +13,7 @@ const SCOPE_LABEL: Record<string, string> = {
 };
 
 export const Route = createFileRoute("/.lovable/oauth/consent")({
+  staticData: { sitemap: false },
   // The session lives in the browser, so the server cannot tell who is signed in.
   ssr: false,
   validateSearch: (s: Record<string, unknown>) => ({

@@ -13,6 +13,7 @@ import { formatMoney, PRODUCT_TYPE_LABEL } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/checkout")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Checkout — EXECUTIVE ACADEMY" }, { name: "robots", content: "noindex" }] }),
   component: CheckoutPage,
 });
