@@ -1,6 +1,73 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { queueAndSendEmail } from "./email.server";
 
+/**
+ * Shared idempotent confirmation of a verified payment (used by both InfinitePay webhook and server-side payment_check).
+ */
+export async function confirmPaidOrder(params: {
+  paymentId: string;
+  orderId: string;
+  transactionNsu: string;
+  slug: string;
+  paidAmount: number;
+  installments: number | null;
+  captureMethod: string | null;
+  receiptUrl: string | null;
+}): Promise<{ granted: number }> {
+  const nowIso = new Date().toISOString();
+  await Promise.all([
+    supabaseAdmin
+      .from("payments")
+      .update({
+        status: "paid",
+        transaction_nsu: params.transactionNsu,
+        checkout_slug: params.slug,
+        paid_amount: params.paidAmount,
+        installments: params.installments,
+        capture_method: params.captureMethod,
+        receipt_url: params.receiptUrl,
+        confirmed_at: nowIso,
+      })
+      .eq("id", params.paymentId),
+    supabaseAdmin
+      .from("orders")
+      .update({
+        status: "paid",
+        payment_method: params.captureMethod,
+        paid_at: nowIso,
+      })
+      .eq("id", params.orderId),
+  ]);
+
+  const { data: orderRow } = await supabaseAdmin
+    .from("orders")
+    .select("user_id, coupon_id")
+    .eq("id", params.orderId)
+    .maybeSingle();
+
+  if (orderRow) {
+    if (orderRow.coupon_id) {
+      await supabaseAdmin
+        .from("coupon_redemptions")
+        .upsert(
+          { coupon_id: orderRow.coupon_id, user_id: orderRow.user_id, order_id: params.orderId },
+          { onConflict: "order_id", ignoreDuplicates: true },
+        );
+    }
+    const { data: cart } = await supabaseAdmin
+      .from("carts")
+      .select("id")
+      .eq("user_id", orderRow.user_id)
+      .maybeSingle();
+    if (cart) {
+      await supabaseAdmin.from("cart_items").delete().eq("cart_id", cart.id);
+      await supabaseAdmin.from("carts").update({ coupon_code: null }).eq("id", cart.id);
+    }
+  }
+
+  return fulfillOrder(params.orderId);
+}
+
 export interface EntitlementTarget {
   userId: string;
   productId: string;

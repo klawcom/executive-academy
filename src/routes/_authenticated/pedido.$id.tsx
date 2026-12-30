@@ -1,12 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Clock, ExternalLink, RefreshCw, XCircle } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 import { Container, SiteLayout } from "@/components/site/SiteLayout";
 import { EmptyState, ErrorState, ListSkeleton } from "@/components/site/States";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { orderStatusQuery } from "@/lib/checkout.functions";
+import { orderStatusQuery, verifyOrderPayment } from "@/lib/checkout.functions";
 import { formatDate, formatMoney, ORDER_STATUS_LABEL } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/pedido/$id")({
@@ -16,6 +18,10 @@ export const Route = createFileRoute("/_authenticated/pedido/$id")({
 
 function OrderStatusPage() {
   const { id } = Route.useParams();
+  const queryClient = useQueryClient();
+  const verifyFn = useServerFn(verifyOrderPayment);
+  const checkedRef = useRef(false);
+
   const { data: order, isLoading, isError, refetch, isFetching } = useQuery({
     ...orderStatusQuery(id),
     refetchInterval: (query) => {
@@ -23,6 +29,23 @@ function OrderStatusPage() {
       return status === "pending" || status === "awaiting_payment" ? 5000 : false;
     },
   });
+
+  const runServerCheck = async () => {
+    const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const transactionNsu = params?.get("transaction_nsu") || params?.get("transaction_id") || undefined;
+    const slug = params?.get("slug") || params?.get("invoice_slug") || undefined;
+    await verifyFn({ data: { orderId: id, ...(transactionNsu ? { transactionNsu } : {}), ...(slug ? { slug } : {}) } });
+    await queryClient.invalidateQueries({ queryKey: ["order", "status", id] });
+    await queryClient.invalidateQueries({ queryKey: ["cart"] });
+  };
+
+  useEffect(() => {
+    if (!order || checkedRef.current) return;
+    if (order.status === "pending" || order.status === "awaiting_payment") {
+      checkedRef.current = true;
+      void runServerCheck();
+    }
+  }, [order]);
 
   const payments = Array.isArray(order?.payments) ? order.payments : [];
   const checkoutUrl = payments[0]?.checkout_url ?? null;
@@ -79,7 +102,7 @@ function OrderStatusPage() {
                         </a>
                       </Button>
                     ) : null}
-                    <Button variant="outline" disabled={isFetching} onClick={() => void refetch()}>
+                    <Button variant="outline" disabled={isFetching} onClick={() => void runServerCheck().then(() => refetch())}>
                       <RefreshCw className="mr-1.5 size-4" aria-hidden />
                       {isFetching ? "Atualizando..." : "Atualizar status"}
                     </Button>

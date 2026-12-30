@@ -328,7 +328,7 @@ export const createCheckoutOrder = createServerFn({ method: "POST" })
       orderNsu,
       items: totals.items.map((it) => ({
         quantity: 1,
-        priceCents: Math.max(100, Math.round(it.lineTotal * 100)),
+        priceCents: Math.max(1, Math.round(it.lineTotal * 100)),
         description: it.title,
       })),
       redirectUrl: `${origin}/pedido/${order.id}`,
@@ -379,4 +379,80 @@ export const orderStatusQuery = (orderId: string) =>
   queryOptions({
     queryKey: ["order", "status", orderId],
     queryFn: () => getOrderStatus({ data: { orderId } }),
+  });
+
+/**
+ * Server-side payment check using InfinitePay /payment_check.
+ * Never unlocks products from the browser return URL alone; always confirms with InfinitePay.
+ */
+export const verifyOrderPayment = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) =>
+    z
+      .object({
+        orderId: z.string().uuid(),
+        transactionNsu: z.string().max(120).optional(),
+        slug: z.string().max(120).optional(),
+      })
+      .parse(data),
+  )
+  .handler(async ({ context, data }) => {
+    const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const { getPaymentGateway } = await import("./payment-gateway.server");
+    const { confirmPaidOrder } = await import("./entitlements.server");
+
+    const { data: order } = await db
+      .from("orders")
+      .select("id, user_id, status")
+      .eq("id", data.orderId)
+      .eq("user_id", context.userId)
+      .maybeSingle();
+
+    if (!order) return { status: "not_found" };
+    if (order.status === "paid") return { status: "paid" };
+
+    const { data: payment } = await db
+      .from("payments")
+      .select("id, gateway_order_nsu, transaction_nsu, checkout_slug, expected_amount")
+      .eq("order_id", order.id)
+      .maybeSingle();
+
+    if (!payment) return { status: order.status };
+
+    const txNsu = data.transactionNsu?.trim() || payment.transaction_nsu || "";
+    const slug = data.slug?.trim() || payment.checkout_slug || "";
+    if (!txNsu || !slug) return { status: order.status };
+
+    const gateway = getPaymentGateway();
+    if (!gateway.isConfigured()) return { status: order.status };
+
+    const check = await gateway.checkPayment({
+      orderNsu: payment.gateway_order_nsu,
+      transactionNsu: txNsu,
+      slug,
+    });
+
+    if (!check.success || !check.paid) {
+      return { status: order.status };
+    }
+
+    const expectedCents = Math.round(Number(payment.expected_amount) * 100);
+    const verifiedCents = check.amountCents ?? check.paidAmountCents ?? expectedCents;
+    if (verifiedCents + 1 < expectedCents) {
+      return { status: order.status };
+    }
+
+    const paidAmount = check.paidAmountCents !== null ? check.paidAmountCents / 100 : Number(payment.expected_amount);
+    await confirmPaidOrder({
+      paymentId: payment.id,
+      orderId: order.id,
+      transactionNsu: txNsu,
+      slug,
+      paidAmount,
+      installments: check.installments,
+      captureMethod: check.captureMethod,
+      receiptUrl: check.receiptUrl,
+    });
+
+    return { status: "paid" };
   });

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import type { Json } from "@/integrations/supabase/types";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { applyRefund, fulfillOrder } from "@/lib/entitlements.server";
+import { applyRefund, confirmPaidOrder } from "@/lib/entitlements.server";
 import { getPaymentGateway } from "@/lib/payment-gateway.server";
 
 interface InfinitePayWebhookBody {
@@ -161,58 +161,16 @@ export const Route = createFileRoute("/api/public/infinitepay/webhook")({
               return Response.json({ ok: true }, { status: 200 });
             }
 
-            await Promise.all([
-              supabaseAdmin
-                .from("payments")
-                .update({
-                  status: "paid",
-                  transaction_nsu: transactionNsu,
-                  checkout_slug: effectiveSlug,
-                  paid_amount: paidAmount,
-                  installments: check.installments,
-                  capture_method: check.captureMethod ?? body.capture_method ?? null,
-                  receipt_url: check.receiptUrl ?? body.receipt_url ?? null,
-                  confirmed_at: nowIso,
-                })
-                .eq("id", payment.id),
-              supabaseAdmin
-                .from("orders")
-                .update({
-                  status: "paid",
-                  payment_method: check.captureMethod ?? body.capture_method ?? null,
-                  paid_at: nowIso,
-                })
-                .eq("id", payment.order_id),
-            ]);
-
-            // Record coupon redemption & clear user cart
-            const { data: orderRow } = await supabaseAdmin
-              .from("orders")
-              .select("user_id, coupon_id")
-              .eq("id", payment.order_id)
-              .maybeSingle();
-
-            if (orderRow) {
-              if (orderRow.coupon_id) {
-                await supabaseAdmin
-                  .from("coupon_redemptions")
-                  .upsert(
-                    { coupon_id: orderRow.coupon_id, user_id: orderRow.user_id, order_id: payment.order_id },
-                    { onConflict: "order_id", ignoreDuplicates: true },
-                  );
-              }
-              const { data: cart } = await supabaseAdmin
-                .from("carts")
-                .select("id")
-                .eq("user_id", orderRow.user_id)
-                .maybeSingle();
-              if (cart) {
-                await supabaseAdmin.from("cart_items").delete().eq("cart_id", cart.id);
-                await supabaseAdmin.from("carts").update({ coupon_code: null }).eq("id", cart.id);
-              }
-            }
-
-            await fulfillOrder(payment.order_id);
+            await confirmPaidOrder({
+              paymentId: payment.id,
+              orderId: payment.order_id,
+              transactionNsu,
+              slug: effectiveSlug,
+              paidAmount,
+              installments: check.installments,
+              captureMethod: check.captureMethod ?? body.capture_method ?? null,
+              receiptUrl: check.receiptUrl ?? body.receipt_url ?? null,
+            });
 
             if (eventRow) {
               await supabaseAdmin

@@ -79,6 +79,7 @@ export class InfinitePayGateway implements PaymentGateway {
           description: it.description.slice(0, 120),
         })),
         redirect_url: input.redirectUrl,
+        webhook_url: input.webhookUrl,
         webhook: {
           url: input.webhookUrl,
           events: ["paid", "refunded"],
